@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alert — Universitas Jarak Jauh — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-primary mb-2">Alert Umpan Balik</h1>
+    <p class="text-body-md text-on-surface-muted">
+      Pesan status untuk umpan balik sukses, error, dan informasi dengan ikon penguat makna.
+    </p>
+  </header>
+
+  <section class="mb-12 flex flex-col gap-4 max-w-2xl">
+    <!-- COMPONENT: alert-success -->
+    <div
+      role="status"
+      data-component-id="alert-success"
+      data-component-type="alert"
+      data-component-variant="success"
+      class="flex items-start gap-3 p-4 rounded-card bg-success-container text-on-success-container border border-success/20"
+    >
+      <span class="material-symbols-outlined text-[22px] text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+      <span class="text-body-sm flex-1" data-design-text-token="body-sm">Perubahan data Program Studi berhasil disimpan dan diterbitkan.</span>
+    </div>
+
+    <!-- COMPONENT: alert-error -->
+    <div
+      role="alert"
+      data-component-id="alert-error"
+      data-component-type="alert"
+      data-component-variant="error"
+      class="flex items-start gap-3 p-4 rounded-card bg-error-container text-on-error-container border border-error/20"
+    >
+      <span class="material-symbols-outlined text-[22px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+      <span class="text-body-sm flex-1" data-design-text-token="body-sm">Kategori tidak dapat dihapus karena masih memiliki 3 FAQ.</span>
+    </div>
+
+    <!-- COMPONENT: alert-info -->
+    <div
+      role="alert"
+      data-component-id="alert-info"
+      data-component-type="alert"
+      data-component-variant="info"
+      class="flex items-start gap-3 p-4 rounded-card bg-info-container text-on-info-container border border-info/20"
+    >
+      <span class="material-symbols-outlined text-[22px] text-info shrink-0 mt-0.5" aria-hidden="true">info</span>
+      <span class="text-body-sm flex-1" data-design-text-token="body-sm">Jadwal penerimaan mahasiswa baru gelombang kedua telah diperbarui.</span>
+    </div>
+  </section>
+
+</body>
+</html>

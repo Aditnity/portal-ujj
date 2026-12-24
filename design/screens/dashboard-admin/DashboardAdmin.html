@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasbor — Panel Admin UJJ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(11, 37, 69, 0.06), 0 1px 3px 0 rgba(11, 37, 69, 0.04);
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #0F766E;
+      outline-offset: 2px;
+    }
+    .focus-ring-light:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Backdrop Drawer Mobile -->
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-slate-900/50 lg:hidden" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- SIDEBAR BIRU TUA (DESKTOP TETAP, MOBILE DRAWER)           -->
+  <!-- ========================================================= -->
+  <aside
+    id="admin-sidebar"
+    aria-label="Navigasi Panel Admin"
+    class="fixed inset-y-0 left-0 z-40 w-64 bg-primary text-on-primary flex flex-col min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter shrink-0"
+  >
+    <div class="px-5 h-16 flex items-center justify-between border-b border-white/15">
+      <a href="#dasbor" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-control focus-ring-light">
+        <span class="w-8 h-8 rounded-control bg-white/10 text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none" />
+            <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none" />
+            <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="font-headline text-label-lg text-on-primary">Panel Admin UJJ</span>
+      </a>
+      <button
+        id="sidebar-close-btn"
+        type="button"
+        aria-label="Tutup menu admin"
+        class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-slate-200 hover:bg-white/10 focus-ring-light"
+      >
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1 overflow-y-auto font-label text-label-md">
+      <a href="#dasbor" aria-current="page" class="flex items-center justify-between min-h-[44px] px-3.5 rounded-control bg-secondary text-on-secondary focus-ring-light">
+        <span class="inline-flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dasbor</span>
+        </span>
+        <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+      </a>
+      <a href="#berita" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+        <span>Berita</span>
+      </a>
+      <a href="#halaman" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+        <span>Halaman</span>
+      </a>
+      <a href="#program-studi" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        <span>Program Studi</span>
+      </a>
+      <a href="#fasilitas" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+        <span>Fasilitas</span>
+      </a>
+      <a href="#hero-slide" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_carousel</span>
+        <span>Hero Slide</span>
+      </a>
+      <a href="#testimoni" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">format_quote</span>
+        <span>Testimoni</span>
+      </a>
+      <a href="#tautan-situs" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+        <span>Tautan Situs</span>
+      </a>
+      <a href="#kategori-faq" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder</span>
+        <span>Kategori FAQ</span>
+      </a>
+      <a href="#faq" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+        <span>FAQ</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- AREA UTAMA: TOPBAR PUTIH + KONTEN DASBOR                  -->
+  <!-- ========================================================= -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Topbar Putih -->
+    <header class="sticky top-0 z-20 h-16 bg-surface-card border-b border-outline-subtle px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button
+          id="sidebar-open-btn"
+          type="button"
+          aria-label="Buka menu admin"
+          aria-controls="admin-sidebar"
+          aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-outline-subtle text-primary hover:bg-surface-subtle focus-ring"
+        >
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+        <span class="lg:hidden font-headline text-label-lg text-primary">Panel Admin UJJ</span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-subtle text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">account_circle</span>
+          <span>Admin UJJ</span>
+        </div>
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-control border border-slate-300 bg-surface-card text-primary hover:bg-error-container hover:text-error hover:border-error/30 focus-ring font-label text-label-md transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main id="dasbor" class="flex-1 p-4 sm:p-6 lg:p-10 max-w-6xl w-full mx-auto space-y-10">
+
+      <!-- 1. Judul & Sapaan -->
+      <div class="space-y-1.5">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary" data-design-text-token="headline-lg">
+          Dasbor
+        </h1>
+        <p class="text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          Selamat datang kembali, Admin.
+        </p>
+      </div>
+
+      <!-- 2. Kartu Ringkasan Konten (Tanpa Grafik) -->
+      <section aria-label="Ringkasan Konten" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <!-- Berita -->
+        <article class="h-full rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Berita</h2>
+            <span class="w-10 h-10 rounded-control bg-primary-container text-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">newspaper</span>
+            </span>
+          </div>
+          <div class="space-y-1">
+            <div class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">12 konten</div>
+            <p class="text-body-sm text-secondary font-medium tabular-nums" data-design-text-token="body-sm">8 terbit · 4 draf</p>
+          </div>
+        </article>
+
+        <!-- Program Studi -->
+        <article class="h-full rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Program Studi</h2>
+            <span class="w-10 h-10 rounded-control bg-primary-container text-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">school</span>
+            </span>
+          </div>
+          <div class="space-y-1">
+            <div class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">6 konten</div>
+            <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Aktif di portal</p>
+          </div>
+        </article>
+
+        <!-- Fasilitas -->
+        <article class="h-full rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Fasilitas</h2>
+            <span class="w-10 h-10 rounded-control bg-primary-container text-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">apartment</span>
+            </span>
+          </div>
+          <div class="space-y-1">
+            <div class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">8 konten</div>
+            <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Aktif di portal</p>
+          </div>
+        </article>
+
+        <!-- FAQ -->
+        <article class="h-full rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">FAQ</h2>
+            <span class="w-10 h-10 rounded-control bg-primary-container text-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">help</span>
+            </span>
+          </div>
+          <div class="space-y-1">
+            <div class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">30 konten</div>
+            <p class="text-body-sm text-secondary font-medium tabular-nums" data-design-text-token="body-sm">24 terbit · 6 draf</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Akses Cepat -->
+      <section aria-labelledby="judul-akses-cepat" class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-5">
+        <h2 id="judul-akses-cepat" class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">
+          Akses Cepat
+        </h2>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="#tulis-berita"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_square</span>
+            <span data-design-text-token="label-lg">Tulis Berita</span>
+          </a>
+
+          <a
+            href="#tambah-faq"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-surface-card text-primary border border-slate-300 hover:bg-primary-container focus-ring font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Tambah FAQ</span>
+          </a>
+
+          <a
+            href="#kelola-hero"
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-surface-card text-primary border border-slate-300 hover:bg-primary-container focus-ring font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_carousel</span>
+            <span data-design-text-token="label-lg">Kelola Hero Slide</span>
+          </a>
+
+          <a
+            href="#buka-pusat-bantuan"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-control text-secondary hover:bg-secondary-container/50 focus-ring font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg">Buka Pusat Bantuan</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('admin-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openDrawer() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    })();
+  </script>
+</body>
+</html>

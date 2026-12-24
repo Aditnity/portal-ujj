@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tombol — Universitas Jarak Jauh — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-primary mb-2">Tombol (Button)</h1>
+    <p class="text-body-md text-on-surface-muted">
+      Komponen aksi interaktif dengan target sentuh minimal 44 px, sudut membulat 10 px, dan indikator fokus keyboard yang jelas.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">Primer (Primary)</h2>
+    <p class="text-body-sm text-on-surface-muted mb-6">
+      Digunakan untuk aksi utama pada halaman seperti "Jelajahi Program Studi" atau "Simpan Perubahan".
+    </p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="flex flex-col items-start gap-2">
+        <span class="font-label text-label-sm text-on-surface-muted">Normal</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Perubahan</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-2">
+        <span class="font-label text-label-sm text-on-surface-muted">Hover</span>
+        <!-- COMPONENT: button-primary-hover -->
+        <button
+          data-component-id="button-primary-hover"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-secondary-hover text-on-secondary shadow-sm"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Perubahan</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-2">
+        <span class="font-label text-label-sm text-on-surface-muted">Fokus Keyboard</span>
+        <!-- COMPONENT: button-primary-focus -->
+        <button
+          data-component-id="button-primary-focus"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-secondary text-on-secondary ring-2 ring-secondary ring-offset-2 ring-offset-surface"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Perubahan</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-2">
+        <span class="font-label text-label-sm text-on-surface-muted">Nonaktif</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-slate-200 text-slate-500 cursor-not-allowed"
+        >
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Perubahan</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">Sekunder, Teks, dan Bahaya</h2>
+    <p class="text-body-sm text-on-surface-muted mb-6">
+      Varian aksi pendamping, aksi tersier ringan, serta aksi destruktif seperti penghapusan data.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-secondary -->
+      <button
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-surface-card text-primary border border-slate-300 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Jelajahi Program Studi</span>
+      </button>
+
+      <!-- COMPONENT: button-tertiary -->
+      <button
+        data-component-id="button-tertiary"
+        data-component-type="button"
+        data-component-variant="tertiary"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-control text-secondary hover:bg-secondary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Cari di Pusat Bantuan</span>
+      </button>
+
+      <!-- COMPONENT: button-destructive -->
+      <button
+        data-component-id="button-destructive"
+        data-component-type="button"
+        data-component-variant="destructive"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-error text-on-error hover:bg-error-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Hapus Data</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">Tombol Ikon &amp; Dengan Ikon</h2>
+    <p class="text-body-sm text-on-surface-muted mb-6">
+      Digunakan untuk aksi ringkas dengan ikon Material Symbols Outlined dan label aksesibilitas.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Tutup dialog"
+        class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control bg-surface-card text-on-surface border border-outline-subtle hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Berita</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

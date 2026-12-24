@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Konten — Universitas Jarak Jauh — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-primary mb-2">Kartu Konten (Card)</h1>
+    <p class="text-body-md text-on-surface-muted">
+      Kartu bersudut 16 px dengan garis tepi tipis, bayangan halus, badge status, serta variasi empty state.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">Kartu Konten Dengan Gambar &amp; Badge Status</h2>
+    <p class="text-body-sm text-on-surface-muted mb-6">
+      Menampilkan berita kampus, program studi, atau fasilitas daring beserta status publikasi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="rounded-card bg-surface-card border border-outline-subtle shadow-[0_4px_16px_-2px_rgba(11,37,69,0.06)] overflow-hidden flex flex-col"
+      >
+        <div class="h-44 w-full bg-primary-container relative flex items-center justify-center">
+          <span class="material-symbols-outlined text-[40px] text-primary/40" aria-hidden="true">school</span>
+          <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Terbit</span>
+        </div>
+        <div class="p-6 flex flex-col gap-3">
+          <header>
+            <p class="font-label text-label-sm text-secondary mb-1" data-design-text-token="label-sm">Program Studi</p>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Belajar Tanpa Batas, Raih Masa Depan</h3>
+          </header>
+          <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Kurikulum pembelajaran jarak jauh terakreditasi dengan bimbingan dosen aktif dan akses materi 24 jam.
+          </p>
+        </div>
+      </article>
+
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="rounded-card bg-surface-card border border-outline-subtle shadow-[0_4px_16px_-2px_rgba(11,37,69,0.06)] p-6 flex flex-col justify-between gap-4"
+      >
+        <div class="flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted mb-1" data-design-text-token="label-sm">Status Konten</p>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Panduan Registrasi Semester Baru</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Draf</span>
+          </header>
+          <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Menunggu peninjauan redaksi sebelum dipublikasikan ke halaman informasi mahasiswa.
+          </p>
+        </div>
+        <footer class="pt-3 border-t border-outline-subtle flex items-center justify-between gap-3">
+          <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Aktif</span>
+          <button type="button" class="inline-flex items-center min-h-[44px] px-4 py-2 rounded-control text-secondary font-label text-label-md hover:bg-secondary-container/40">
+            <span data-design-text-token="label-md">Sunting Konten</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">Kartu Kosong (Empty State)</h2>
+    <p class="text-body-sm text-on-surface-muted mb-6">
+      Ditampilkan ketika daftar berita, FAQ, atau tautan situs belum memiliki data.
+    </p>
+    <!-- COMPONENT: card-empty -->
+    <div
+      data-component-id="card-empty"
+      data-component-type="card"
+      data-component-variant="outlined"
+      class="rounded-card bg-surface-card border border-dashed border-slate-300 p-10 text-center flex flex-col items-center gap-3 max-w-lg"
+    >
+      <div class="w-12 h-12 rounded-full bg-surface-subtle flex items-center justify-center text-on-surface-muted">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inbox</span>
+      </div>
+      <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Belum ada data tersedia</h3>
+      <p class="text-body-sm text-on-surface-muted max-w-sm" data-design-text-token="body-sm">
+        Tambahkan entri baru agar informasi dapat ditampilkan kepada pengunjung portal kampus.
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>

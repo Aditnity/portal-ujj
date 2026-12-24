@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Panel Admin UJJ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(11, 37, 69, 0.06), 0 1px 3px 0 rgba(11, 37, 69, 0.04);
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #0F766E;
+      outline-offset: 2px;
+    }
+    .focus-ring-light:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Backdrop Drawer Mobile -->
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-slate-900/50 lg:hidden" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- SIDEBAR BIRU TUA (DESKTOP TETAP, MOBILE DRAWER)           -->
+  <!-- ========================================================= -->
+  <aside
+    id="admin-sidebar"
+    aria-label="Navigasi Panel Admin"
+    class="fixed inset-y-0 left-0 z-40 w-64 bg-primary text-on-primary flex flex-col min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter shrink-0"
+  >
+    <div class="px-5 h-16 flex items-center justify-between border-b border-white/15">
+      <a href="#dasbor" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-control focus-ring-light">
+        <span class="w-8 h-8 rounded-control bg-white/10 text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none" />
+            <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none" />
+            <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="font-headline text-label-lg text-on-primary">Panel Admin UJJ</span>
+      </a>
+      <button
+        id="sidebar-close-btn"
+        type="button"
+        aria-label="Tutup menu admin"
+        class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-slate-200 hover:bg-white/10 focus-ring-light"
+      >
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1 overflow-y-auto font-label text-label-md">
+      <a href="#dasbor" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span>Dasbor</span>
+      </a>
+      <a href="#berita" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+        <span>Berita</span>
+      </a>
+      <a href="#halaman" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+        <span>Halaman</span>
+      </a>
+      <a href="#program-studi" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        <span>Program Studi</span>
+      </a>
+      <a href="#fasilitas" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+        <span>Fasilitas</span>
+      </a>
+      <a href="#hero-slide" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_carousel</span>
+        <span>Hero Slide</span>
+      </a>
+      <a href="#testimoni" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">format_quote</span>
+        <span>Testimoni</span>
+      </a>
+      <a href="#tautan-situs" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+        <span>Tautan Situs</span>
+      </a>
+      <a href="#kategori-faq" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-control text-slate-200 hover:bg-white/10 hover:text-white focus-ring-light transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder</span>
+        <span>Kategori FAQ</span>
+      </a>
+      <a href="#faq" aria-current="page" class="flex items-center justify-between min-h-[44px] px-3.5 rounded-control bg-secondary text-on-secondary focus-ring-light">
+        <span class="inline-flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span>FAQ</span>
+        </span>
+        <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- AREA UTAMA: TOPBAR PUTIH + KONTEN DAFTAR FAQ              -->
+  <!-- ========================================================= -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Topbar Putih -->
+    <header class="sticky top-0 z-20 h-16 bg-surface-card border-b border-outline-subtle px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button
+          id="sidebar-open-btn"
+          type="button"
+          aria-label="Buka menu admin"
+          aria-controls="admin-sidebar"
+          aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-outline-subtle text-primary hover:bg-surface-subtle focus-ring"
+        >
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+        <span class="lg:hidden font-headline text-label-lg text-primary">Panel Admin UJJ</span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-subtle text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">account_circle</span>
+          <span>Admin UJJ</span>
+        </div>
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-control border border-slate-300 bg-surface-card text-primary hover:bg-error-container hover:text-error hover:border-error/30 focus-ring font-label text-label-md transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main id="faq" class="flex-1 p-4 sm:p-6 lg:p-10 max-w-6xl w-full mx-auto space-y-8 min-w-0">
+
+      <!-- 1. Header Halaman -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary" data-design-text-token="headline-lg">
+            FAQ
+          </h1>
+          <p class="text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Kelola pertanyaan, jawaban, kategori, urutan, dan status terbit FAQ.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <a
+            href="#tambah-faq"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">+ Tambah FAQ</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Tabel Daftar FAQ dalam Kartu Putih -->
+      <section aria-label="Daftar FAQ" id="faq-table-card" class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden">
+        <div class="overflow-x-auto w-full">
+          <table class="w-full min-w-[760px] text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-outline-subtle">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 w-24 font-label text-label-md text-primary">
+                  <span data-design-text-token="label-md">Urutan</span>
+                </th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-primary">
+                  <span data-design-text-token="label-md">Pertanyaan</span>
+                </th>
+                <th scope="col" class="px-5 py-3.5 w-40 font-label text-label-md text-primary">
+                  <span data-design-text-token="label-md">Kategori</span>
+                </th>
+                <th scope="col" class="px-5 py-3.5 w-32 font-label text-label-md text-primary">
+                  <span data-design-text-token="label-md">Status</span>
+                </th>
+                <th scope="col" class="px-5 py-3.5 w-40 font-label text-label-md text-primary text-right">
+                  <span data-design-text-token="label-md">Aksi</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="faq-table-body" class="divide-y divide-outline-subtle">
+              <!-- Baris 1 -->
+              <tr class="hover:bg-surface/80 transition-colors duration-state-change" data-faq-row>
+                <td class="px-5 py-4 align-top font-label text-label-md text-primary tabular-nums">
+                  <span data-design-text-token="label-md">1</span>
+                </td>
+                <td class="px-5 py-4 align-top">
+                  <p class="font-label text-label-lg text-primary" data-design-text-token="label-lg">
+                    Bagaimana cara mengisi KRS?
+                  </p>
+                  <p class="mt-1 text-body-sm text-on-surface-muted line-clamp-1" data-design-text-token="body-sm">
+                    Masuk ke Portal Akademik menggunakan NIM dan kata sandi, lalu pilih menu Pengisian KRS sesuai jadwal semester aktif.
+                  </p>
+                </td>
+                <td class="px-5 py-4 align-top text-body-sm text-on-surface-muted">
+                  <span data-design-text-token="body-sm">Akademik</span>
+                </td>
+                <td class="px-5 py-4 align-top">
+                  <span class="inline-flex px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                    Terbit
+                  </span>
+                </td>
+                <td class="px-5 py-4 align-top text-right">
+                  <div class="inline-flex items-center justify-end gap-1">
+                    <a
+                      href="#ubah-faq-1"
+                      class="inline-flex items-center min-h-[44px] px-3 rounded-control text-secondary hover:bg-secondary-container/40 focus-ring font-label text-label-md transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-md">Ubah</span>
+                    </a>
+                    <button
+                      type="button"
+                      data-delete-trigger
+                      data-faq-title="Bagaimana cara mengisi KRS?"
+                      class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-md">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Baris 2 -->
+              <tr class="hover:bg-surface/80 transition-colors duration-state-change" data-faq-row>
+                <td class="px-5 py-4 align-top font-label text-label-md text-primary tabular-nums">
+                  <span data-design-text-token="label-md">2</span>
+                </td>
+                <td class="px-5 py-4 align-top">
+                  <p class="font-label text-label-lg text-primary" data-design-text-token="label-lg">
+                    Kapan batas akhir pengisian KRS?
+                  </p>
+                  <p class="mt-1 text-body-sm text-on-surface-muted line-clamp-1" data-design-text-token="body-sm">
+                    Pengisian KRS dibuka hingga akhir minggu kedua masa perkuliahan sesuai kalender akademik yang berlaku.
+                  </p>
+                </td>
+                <td class="px-5 py-4 align-top text-body-sm text-on-surface-muted">
+                  <span data-design-text-token="body-sm">Akademik</span>
+                </td>
+                <td class="px-5 py-4 align-top">
+                  <span class="inline-flex px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
+                    Draf
+                  </span>
+                </td>
+                <td class="px-5 py-4 align-top text-right">
+                  <div class="inline-flex items-center justify-end gap-1">
+                    <a
+                      href="#ubah-faq-2"
+                      class="inline-flex items-center min-h-[44px] px-3 rounded-control text-secondary hover:bg-secondary-container/40 focus-ring font-label text-label-md transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-md">Ubah</span>
+                    </a>
+                    <button
+                      type="button"
+                      data-delete-trigger
+                      data-faq-title="Kapan batas akhir pengisian KRS?"
+                      class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-md">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Baris 3 -->
+              <tr class="hover:bg-surface/80 transition-colors duration-state-change" data-faq-row>
+                <td class="px-5 py-4 align-top font-label text-label-md text-primary tabular-nums">
+                  <span data-design-text-token="label-md">1</span>
+                </td>
+                <td class="px-5 py-4 align-top">
+                  <p class="font-label text-label-lg text-primary" data-design-text-token="label-lg">
+                    Bagaimana cara mengajukan cuti akademik?
+                  </p>
+                  <p class="mt-1 text-body-sm text-on-surface-muted line-clamp-1" data-design-text-token="body-sm">
+                    Mahasiswa dapat mengajukan permohonan cuti akademik melalui formulir layanan administrasi di Portal Akademik.
+                  </p>
+                </td>
+                <td class="px-5 py-4 align-top text-body-sm text-on-surface-muted">
+                  <span data-design-text-token="body-sm">Administrasi</span>
+                </td>
+                <td class="px-5 py-4 align-top">
+                  <span class="inline-flex px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                    Terbit
+                  </span>
+                </td>
+                <td class="px-5 py-4 align-top text-right">
+                  <div class="inline-flex items-center justify-end gap-1">
+                    <a
+                      href="#ubah-faq-3"
+                      class="inline-flex items-center min-h-[44px] px-3 rounded-control text-secondary hover:bg-secondary-container/40 focus-ring font-label text-label-md transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-md">Ubah</span>
+                    </a>
+                    <button
+                      type="button"
+                      data-delete-trigger
+                      data-faq-title="Bagaimana cara mengajukan cuti akademik?"
+                      class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
+                    >
+                      <span data-design-text-token="label-md">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. State Kosong (muncul otomatis bila seluruh baris dihapus) -->
+      <section
+        id="faq-empty-state"
+        hidden
+        aria-label="State Kosong FAQ"
+        class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-10 text-center space-y-4"
+      >
+        <div class="w-12 h-12 rounded-full bg-surface-subtle text-primary mx-auto flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[24px]">help</span>
+        </div>
+        <div class="space-y-1.5 max-w-md mx-auto">
+          <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">
+            Belum ada FAQ.
+          </h2>
+          <p class="text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Tambahkan pertanyaan pertama untuk Pusat Bantuan.
+          </p>
+        </div>
+        <div class="pt-1">
+          <a
+            href="#tambah-faq"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">+ Tambah FAQ</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DIALOG KONFIRMASI HAPUS FAQ                               -->
+  <!-- ========================================================= -->
+  <div
+    id="delete-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-modal-title"
+    aria-describedby="delete-modal-desc"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+  >
+    <div class="w-full max-w-md rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 space-y-5">
+      <div class="flex items-start gap-3.5">
+        <span class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[22px]">warning</span>
+        </span>
+        <div class="space-y-1.5">
+          <h2 id="delete-modal-title" class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">
+            Hapus FAQ ini?
+          </h2>
+          <p id="delete-modal-desc" class="text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            FAQ akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          id="delete-cancel-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-surface-card text-primary border border-slate-300 hover:bg-surface-subtle focus-ring font-label text-label-lg transition-colors duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Batal</span>
+        </button>
+        <button
+          id="delete-confirm-btn"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-control bg-error text-white hover:bg-error-hover focus-ring font-label text-label-lg transition-colors duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Hapus</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile sidebar drawer
+      var sidebar = document.getElementById('admin-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openDrawer() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Delete confirmation modal & empty state
+      var modal = document.getElementById('delete-modal');
+      var cancelBtn = document.getElementById('delete-cancel-btn');
+      var confirmBtn = document.getElementById('delete-confirm-btn');
+      var tableCard = document.getElementById('faq-table-card');
+      var tableBody = document.getElementById('faq-table-body');
+      var emptyState = document.getElementById('faq-empty-state');
+      var pendingRow = null;
+      var lastTrigger = null;
+
+      function openDeleteModal(row, trigger) {
+        pendingRow = row;
+        lastTrigger = trigger;
+        if (modal) modal.hidden = false;
+        if (cancelBtn) cancelBtn.focus();
+      }
+
+      function closeDeleteModal() {
+        if (modal) modal.hidden = true;
+        pendingRow = null;
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      document.querySelectorAll('[data-delete-trigger]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('[data-faq-row]');
+          openDeleteModal(row, btn);
+        });
+      });
+
+      if (cancelBtn) cancelBtn.addEventListener('click', closeDeleteModal);
+
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeDeleteModal();
+        });
+      }
+
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', function () {
+          if (pendingRow && pendingRow.parentNode) {
+            pendingRow.parentNode.removeChild(pendingRow);
+          }
+          if (modal) modal.hidden = true;
+          pendingRow = null;
+
+          if (tableBody && tableBody.querySelectorAll('[data-faq-row]').length === 0) {
+            if (tableCard) tableCard.hidden = true;
+            if (emptyState) emptyState.hidden = false;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

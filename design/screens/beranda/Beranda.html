@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Universitas Jarak Jauh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(11, 37, 69, 0.06), 0 1px 3px 0 rgba(11, 37, 69, 0.04);
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #0F766E;
+      outline-offset: 2px;
+    }
+    .focus-ring-light:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    .network-motif {
+      background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M18 28 L72 16 L122 46 L98 106 L34 112 Z'/%3E%3Cpath d='M72 16 L34 112 M18 28 L98 106'/%3E%3C/g%3E%3Cg fill='%23F59E0B' fill-opacity='0.32'%3E%3Ccircle cx='18' cy='28' r='2.5'/%3E%3Ccircle cx='72' cy='16' r='2.5'/%3E%3Ccircle cx='122' cy='46' r='2.5'/%3E%3Ccircle cx='98' cy='106' r='2.5'/%3E%3Ccircle cx='34' cy='112' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .network-motif-light {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B2545' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M12 24 L62 14 L106 42 L84 96 L28 100 Z'/%3E%3C/g%3E%3Cg fill='%230F766E' fill-opacity='0.12'%3E%3Ccircle cx='12' cy='24' r='2'/%3E%3Ccircle cx='62' cy='14' r='2'/%3E%3Ccircle cx='106' cy='42' r='2'/%3E%3Ccircle cx='84' cy='96' r='2'/%3E%3Ccircle cx='28' cy='100' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- 1. HEADER PUBLIK                                          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <!-- Wordmark -->
+      <a href="#beranda" class="inline-flex items-center gap-3 min-h-[44px] rounded-control focus-ring">
+        <span class="w-9 h-9 rounded-control bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none" />
+            <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none" />
+            <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="font-headline text-headline-sm text-primary">Universitas Jarak Jauh</span>
+      </a>
+
+      <!-- Navigasi Desktop -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-2">
+        <a href="#berita" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors duration-state-change">
+          Berita
+        </a>
+        <a href="#program-studi" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors duration-state-change">
+          Program Studi
+        </a>
+        <a href="#fasilitas" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors duration-state-change">
+          Fasilitas
+        </a>
+        <a href="#pusat-bantuan" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors duration-state-change">
+          Pusat Bantuan
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Hamburger Mobile -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Buka menu navigasi"
+        class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-outline-subtle text-primary hover:bg-surface-subtle focus-ring transition-colors duration-state-change"
+      >
+        <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Panel Navigasi Mobile -->
+    <nav id="mobile-nav" aria-label="Navigasi Mobile" class="hidden md:hidden border-t border-outline-subtle bg-surface-card px-4 py-3 space-y-1">
+      <a href="#berita" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring">
+        Berita
+      </a>
+      <a href="#program-studi" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring">
+        Program Studi
+      </a>
+      <a href="#fasilitas" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring">
+        Fasilitas
+      </a>
+      <a href="#pusat-bantuan" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring">
+        Pusat Bantuan
+      </a>
+    </nav>
+  </header>
+
+  <main id="beranda" class="flex-1">
+
+    <!-- ========================================================= -->
+    <!-- 2. HERO SLIDE LAYAR PENUH PERTAMA                         -->
+    <!-- ========================================================= -->
+    <section aria-label="Sorotan Utama Kampus" class="relative w-full min-h-[540px] md:min-h-[640px] bg-primary text-on-primary overflow-hidden flex items-center">
+      <!-- Slide 1 -->
+      <div data-hero-slide="0" class="absolute inset-0 transition-opacity duration-surface-enter opacity-100">
+        <img
+          src="../../images/hero_slide_1.jpg"
+          alt="Mahasiswa Universitas Jarak Jauh sedang belajar daring menggunakan laptop di ruang belajar yang terang"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-primary/80 network-motif" aria-hidden="true"></div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div data-hero-slide="1" class="absolute inset-0 transition-opacity duration-surface-enter opacity-0 pointer-events-none">
+        <img
+          src="../../images/hero_slide_2.jpg"
+          alt="Komunitas mahasiswa berkolaborasi secara daring melalui perangkat digital"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-primary/80 network-motif" aria-hidden="true"></div>
+      </div>
+
+      <!-- Konten Slide Aktif -->
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div id="hero-content-active" class="max-w-2xl space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Kampus Daring Terpercaya</span>
+          </div>
+
+          <!-- Konten Slide 1 -->
+          <div data-slide-copy="0" class="space-y-5">
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+              Belajar Tanpa Batas, Raih Masa Depan
+            </h1>
+            <p class="text-body-lg text-slate-200 max-w-xl text-pretty" data-design-text-token="body-lg">
+              Program studi daring yang dirancang untuk membantu Anda berkembang dari mana saja.
+            </p>
+            <div class="pt-2">
+              <a
+                href="#program-studi"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring-light font-label text-label-lg transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-lg">Jelajahi Program Studi</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Konten Slide 2 -->
+          <div data-slide-copy="1" class="hidden space-y-5">
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+              Kampus yang Terhubung dengan Anda
+            </h1>
+            <p class="text-body-lg text-slate-200 max-w-xl text-pretty" data-design-text-token="body-lg">
+              Layanan akademik dan komunitas belajar dalam satu portal.
+            </p>
+            <div class="pt-2">
+              <a
+                href="#pusat-bantuan"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring-light font-label text-label-lg transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-lg">Kunjungi Pusat Bantuan</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keadaan Kosong Hero Slide (tampil bila tidak ada slide) -->
+        <div id="hero-empty-state" hidden class="max-w-xl rounded-card bg-white/10 border border-white/20 p-8 text-center mx-auto">
+          <p class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">
+            Informasi utama akan segera hadir.
+          </p>
+        </div>
+
+        <!-- Kontrol Slide: Sebelumnya / Berikutnya & Indikator -->
+        <div class="mt-12 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5" role="tablist" aria-label="Pilih slide sorotan">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-label="Slide 1: Belajar Tanpa Batas, Raih Masa Depan"
+              data-slide-dot="0"
+              class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-control focus-ring-light"
+            >
+              <span class="w-8 h-2.5 rounded-full bg-accent transition-all duration-state-change"></span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-label="Slide 2: Kampus yang Terhubung dengan Anda"
+              data-slide-dot="1"
+              class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-control focus-ring-light"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-state-change"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="hero-prev"
+              type="button"
+              aria-label="Slide sebelumnya"
+              class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control bg-white/10 border border-white/20 text-on-primary hover:bg-white/20 focus-ring-light transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button
+              id="hero-next"
+              type="button"
+              aria-label="Slide berikutnya"
+              class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control bg-white/10 border border-white/20 text-on-primary hover:bg-white/20 focus-ring-light transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. BAGIAN TESTIMONI                                       -->
+    <!-- ========================================================= -->
+    <section aria-labelledby="judul-testimoni" class="py-16 md:py-24 bg-surface network-motif-light">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-2xl space-y-3">
+          <h2 id="judul-testimoni" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+            Kata Mereka yang Telah Belajar Bersama Kami
+          </h2>
+          <p class="text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Pengalaman nyata mahasiswa dan alumni dalam menjalani pendidikan tinggi jarak jauh yang fleksibel dan terstruktur.
+          </p>
+        </div>
+
+        <!-- Daftar Kartu Testimoni -->
+        <div id="testimoni-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <!-- Testimoni 1 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="h-full rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow flex flex-col justify-between gap-6"
+          >
+            <div class="space-y-4">
+              <span class="inline-flex w-10 h-10 rounded-control bg-primary-container text-primary items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[22px]">format_quote</span>
+              </span>
+              <blockquote class="text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                “Kuliah daring membuat saya bisa tetap bekerja sambil menyelesaikan studi. Dosen dan layanan akademik sangat membantu.”
+              </blockquote>
+            </div>
+            <footer class="pt-4 border-t border-outline-subtle flex items-center gap-4">
+              <img
+                src="../../images/avatar_rina.jpg"
+                alt="Foto Rina Kartika"
+                class="w-12 h-12 rounded-full object-cover border border-outline-subtle shrink-0"
+              />
+              <div>
+                <div class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Rina Kartika</div>
+                <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Alumni Sistem Informasi</div>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Testimoni 2 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="h-full rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow flex flex-col justify-between gap-6"
+          >
+            <div class="space-y-4">
+              <span class="inline-flex w-10 h-10 rounded-control bg-primary-container text-primary items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[22px]">format_quote</span>
+              </span>
+              <blockquote class="text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                “Materi mudah diakses dan jadwal belajar lebih fleksibel.”
+              </blockquote>
+            </div>
+            <footer class="pt-4 border-t border-outline-subtle flex items-center gap-4">
+              <img
+                src="../../images/avatar_dimas.jpg"
+                alt="Foto Dimas Prasetyo"
+                class="w-12 h-12 rounded-full object-cover border border-outline-subtle shrink-0"
+              />
+              <div>
+                <div class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Dimas Prasetyo</div>
+                <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Mahasiswa Manajemen</div>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Keadaan Kosong Testimoni (tampil bila belum ada testimoni) -->
+        <div
+          id="testimoni-empty-state"
+          hidden
+          data-component-id="card-empty"
+          data-component-type="card"
+          data-component-variant="outlined"
+          class="rounded-card bg-surface-card border border-dashed border-slate-300 p-10 text-center"
+        >
+          <p class="text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Belum ada testimoni untuk ditampilkan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 4. FOOTER PUBLIK                                          -->
+  <!-- ========================================================= -->
+  <footer class="bg-primary text-on-primary network-motif">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <!-- Kolom Identitas -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-3">
+            <span class="w-9 h-9 rounded-control bg-white/10 text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none" />
+                <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none" />
+                <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="font-headline text-headline-sm text-on-primary">Universitas Jarak Jauh</span>
+          </div>
+          <p class="text-body-sm text-slate-300 max-w-sm text-pretty" data-design-text-token="body-sm">
+            Portal informasi resmi kampus daring Universitas Jarak Jauh yang menyediakan akses pendidikan tinggi terpercaya dan mudah dijangkau dari seluruh Indonesia.
+          </p>
+        </div>
+
+        <!-- Kolom Navigasi -->
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Navigasi</h3>
+          <ul class="space-y-1 text-body-sm text-slate-200">
+            <li><a href="#berita" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Berita</a></li>
+            <li><a href="#program-studi" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Program Studi</a></li>
+            <li><a href="#fasilitas" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Fasilitas</a></li>
+            <li><a href="#pusat-bantuan" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom Tautan Situs Berkelompok -->
+        <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Layanan Akademik</h3>
+            <ul class="space-y-1 text-body-sm text-slate-200">
+              <li><a href="#portal-akademik" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Portal Akademik</a></li>
+              <li><a href="#perpustakaan-digital" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Perpustakaan Digital</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Informasi</h3>
+            <ul class="space-y-1 text-body-sm text-slate-200">
+              <li><a href="#panduan-mahasiswa-baru" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Panduan Mahasiswa Baru</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-caption text-slate-300">
+        <span>© 2026 Universitas Jarak Jauh</span>
+        <span>Portal Informasi Kampus Daring</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Menu hamburger mobile
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          var isHidden = mobileNav.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', String(!isHidden));
+          if (menuIcon) {
+            menuIcon.textContent = isHidden ? 'menu' : 'close';
+          }
+        });
+      }
+
+      // Kontrol Hero Slide
+      var slides = document.querySelectorAll('[data-hero-slide]');
+      var copies = document.querySelectorAll('[data-slide-copy]');
+      var dots = document.querySelectorAll('[data-slide-dot]');
+      var prevBtn = document.getElementById('hero-prev');
+      var nextBtn = document.getElementById('hero-next');
+      var currentIndex = 0;
+
+      function showSlide(index) {
+        if (!slides.length) return;
+        currentIndex = (index + slides.length) % slides.length;
+        slides.forEach(function (el, i) {
+          if (i === currentIndex) {
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            el.classList.add('opacity-100');
+          } else {
+            el.classList.add('opacity-0', 'pointer-events-none');
+            el.classList.remove('opacity-100');
+          }
+        });
+        copies.forEach(function (el, i) {
+          el.classList.toggle('hidden', i !== currentIndex);
+        });
+        dots.forEach(function (btn, i) {
+          var isActive = i === currentIndex;
+          btn.setAttribute('aria-selected', String(isActive));
+          var bar = btn.querySelector('span');
+          if (bar) {
+            bar.className = isActive
+              ? 'w-8 h-2.5 rounded-full bg-accent transition-all duration-state-change'
+              : 'w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-state-change';
+          }
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(currentIndex - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(currentIndex + 1); });
+      dots.forEach(function (btn, i) {
+        btn.addEventListener('click', function () { showSlide(i); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Formulir — Universitas Jarak Jauh — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-primary mb-2">Kontrol Formulir (Input Field)</h1>
+    <p class="text-body-md text-on-surface-muted">
+      Komponen masukan teks, select, textarea, dan status validasi dengan sudut 10 px dan tinggi minimal 44 px.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">Input Teks &amp; Bantuan</h2>
+    <p class="text-body-sm text-on-surface-muted mb-6">
+      Digunakan untuk pengisian judul berita, nama program studi, dan data admin.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: input-field-text -->
+      <label class="flex flex-col gap-1.5" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Judul Program Studi</span>
+        <input
+          type="text"
+          placeholder="Contoh: S1 Sistem Informasi"
+          aria-describedby="input-field-text-1-hint"
+          class="min-h-[44px] w-full rounded-control border border-slate-500 bg-surface-card px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-slate-500 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20"
+        />
+        <span id="input-field-text-1-hint" class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Gunakan nama resmi sesuai akreditasi program studi.
+        </span>
+      </label>
+
+      <!-- COMPONENT: input-field-error -->
+      <label class="flex flex-col gap-1.5" data-component-id="input-field-error" data-component-type="input-field" data-component-variant="text">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Slug URL Halaman</span>
+        <input
+          type="text"
+          value="program studi!"
+          aria-invalid="true"
+          aria-describedby="input-text-1-error"
+          class="min-h-[44px] w-full rounded-control border-2 border-error bg-surface-card px-3.5 py-2.5 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20"
+        />
+        <span id="input-text-1-error" role="alert" class="text-body-sm text-error font-medium" data-design-text-token="body-sm">
+          Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung.
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-primary mb-2">Input Dengan Ikon</h2>
+    <p class="text-body-sm text-on-surface-muted mb-6">
+      Digunakan untuk pencarian lokal di Pusat Bantuan atau tautan situs.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label class="flex flex-col gap-1.5" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Pencarian Pusat Bantuan</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-slate-500 absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            placeholder="Cari di Pusat Bantuan"
+            class="min-h-[44px] w-full rounded-control border border-slate-500 bg-surface-card pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-slate-500 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20"
+          />
+        </div>
+        <span class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Masukkan kata kunci seperti pendaftaran, KRS, atau ujian daring.</span>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

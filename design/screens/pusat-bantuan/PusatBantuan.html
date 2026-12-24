@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Bantuan — Universitas Jarak Jauh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(11, 37, 69, 0.06), 0 1px 3px 0 rgba(11, 37, 69, 0.04);
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #0F766E;
+      outline-offset: 2px;
+    }
+    .focus-ring-light:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .network-motif {
+      background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M18 28 L72 16 L122 46 L98 106 L34 112 Z'/%3E%3Cpath d='M72 16 L34 112 M18 28 L98 106'/%3E%3C/g%3E%3Cg fill='%23F59E0B' fill-opacity='0.32'%3E%3Ccircle cx='18' cy='28' r='2.5'/%3E%3Ccircle cx='72' cy='16' r='2.5'/%3E%3Ccircle cx='122' cy='46' r='2.5'/%3E%3Ccircle cx='98' cy='106' r='2.5'/%3E%3Ccircle cx='34' cy='112' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .network-motif-light {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B2545' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M12 24 L62 14 L106 42 L84 96 L28 100 Z'/%3E%3C/g%3E%3Cg fill='%230F766E' fill-opacity='0.12'%3E%3Ccircle cx='12' cy='24' r='2'/%3E%3Ccircle cx='62' cy='14' r='2'/%3E%3Ccircle cx='106' cy='42' r='2'/%3E%3Ccircle cx='84' cy='96' r='2'/%3E%3Ccircle cx='28' cy='100' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- 1. HEADER PUBLIK                                          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <!-- Wordmark -->
+      <a href="#beranda" class="inline-flex items-center gap-3 min-h-[44px] rounded-control focus-ring">
+        <span class="w-9 h-9 rounded-control bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none" />
+            <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none" />
+            <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="font-headline text-headline-sm text-primary">Universitas Jarak Jauh</span>
+      </a>
+
+      <!-- Navigasi Desktop -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-2">
+        <a href="#berita" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors duration-state-change">
+          Berita
+        </a>
+        <a href="#program-studi" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors duration-state-change">
+          Program Studi
+        </a>
+        <a href="#fasilitas" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors duration-state-change">
+          Fasilitas
+        </a>
+        <a href="#pusat-bantuan" aria-current="page" class="inline-flex items-center min-h-[44px] px-4 rounded-control font-label text-label-lg text-secondary bg-secondary-container/60 focus-ring transition-colors duration-state-change">
+          Pusat Bantuan
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Hamburger Mobile -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Buka menu navigasi"
+        class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-outline-subtle text-primary hover:bg-surface-subtle focus-ring transition-colors duration-state-change"
+      >
+        <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Panel Navigasi Mobile -->
+    <nav id="mobile-nav" aria-label="Navigasi Mobile" class="hidden md:hidden border-t border-outline-subtle bg-surface-card px-4 py-3 space-y-1">
+      <a href="#berita" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring">
+        Berita
+      </a>
+      <a href="#program-studi" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring">
+        Program Studi
+      </a>
+      <a href="#fasilitas" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring">
+        Fasilitas
+      </a>
+      <a href="#pusat-bantuan" aria-current="page" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-secondary bg-secondary-container/60 focus-ring">
+        Pusat Bantuan
+      </a>
+    </nav>
+  </header>
+
+  <main id="pusat-bantuan" class="flex-1">
+
+    <!-- ========================================================= -->
+    <!-- 2. PEMBUKA HALAMAN                                        -->
+    <!-- ========================================================= -->
+    <section class="bg-surface-card border-b border-outline-subtle py-12 md:py-16 network-motif-light">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">Layanan Informasi</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-primary" data-design-text-token="display-lg">
+          Pusat Bantuan
+        </h1>
+        <p class="text-body-lg text-on-surface-muted max-w-2xl text-pretty" data-design-text-token="body-lg">
+          Temukan jawaban atas pertanyaan Anda tentang layanan akademik dan penggunaan portal.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. AREA PENCARIAN, FILTER KATEGORI & DAFTAR FAQ           -->
+    <!-- ========================================================= -->
+    <section aria-label="Pencarian dan Daftar FAQ" class="py-10 md:py-14">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- Panel Pencarian & Filter Kategori -->
+        <div class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 md:p-8 space-y-6">
+          <!-- Form Pencarian -->
+          <form id="faq-search-form" action="/bantuan" method="get" class="space-y-2">
+            <label for="faq-search-input" class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Cari pertanyaan atau kata kunci
+            </label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1 flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-slate-500 absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+                <input
+                  id="faq-search-input"
+                  name="q"
+                  type="search"
+                  placeholder="Contoh: KRS, cuti akademik, atau transkrip"
+                  class="min-h-[44px] w-full rounded-control border border-slate-500 bg-surface-card pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-slate-500 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20"
+                />
+              </div>
+              <button
+                type="submit"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-lg transition-colors duration-state-change shrink-0"
+              >
+                <span data-design-text-token="label-lg">Cari</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Filter Kategori -->
+          <div class="space-y-2.5 pt-2 border-t border-outline-subtle">
+            <div id="kategori-label" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Kategori
+            </div>
+            <div
+              role="group"
+              aria-labelledby="kategori-label"
+              class="flex items-center gap-2 overflow-x-auto md:flex-wrap pb-1"
+            >
+              <button
+                type="button"
+                data-kategori=""
+                aria-pressed="true"
+                class="kategori-pill inline-flex items-center min-h-[44px] px-4 rounded-full bg-secondary text-on-secondary font-label text-label-md whitespace-nowrap focus-ring transition-colors duration-state-change shrink-0"
+              >
+                Semua Kategori
+              </button>
+              <button
+                type="button"
+                data-kategori="akademik"
+                aria-pressed="false"
+                class="kategori-pill inline-flex items-center min-h-[44px] px-4 rounded-full bg-surface-subtle text-on-surface hover:bg-primary-container font-label text-label-md whitespace-nowrap focus-ring transition-colors duration-state-change shrink-0"
+              >
+                Akademik
+              </button>
+              <button
+                type="button"
+                data-kategori="administrasi"
+                aria-pressed="false"
+                class="kategori-pill inline-flex items-center min-h-[44px] px-4 rounded-full bg-surface-subtle text-on-surface hover:bg-primary-container font-label text-label-md whitespace-nowrap focus-ring transition-colors duration-state-change shrink-0"
+              >
+                Administrasi
+              </button>
+              <button
+                type="button"
+                data-kategori="layanan-portal"
+                aria-pressed="false"
+                class="kategori-pill inline-flex items-center min-h-[44px] px-4 rounded-full bg-surface-subtle text-on-surface hover:bg-primary-container font-label text-label-md whitespace-nowrap focus-ring transition-colors duration-state-change shrink-0"
+              >
+                Layanan Portal
+              </button>
+              <button
+                type="button"
+                data-kategori="keuangan"
+                aria-pressed="false"
+                class="kategori-pill inline-flex items-center min-h-[44px] px-4 rounded-full bg-surface-subtle text-on-surface hover:bg-primary-container font-label text-label-md whitespace-nowrap focus-ring transition-colors duration-state-change shrink-0"
+              >
+                Keuangan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 4. DAFTAR FAQ DIKELOMPOKKAN PER KATEGORI                  -->
+        <!-- ========================================================= -->
+        <div id="faq-categories-container" class="space-y-10">
+
+          <!-- Kategori 1: Akademik -->
+          <section data-category-section="akademik" class="space-y-4">
+            <div class="space-y-1">
+              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Akademik</h2>
+              <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Pertanyaan seputar KRS, cuti akademik, dan kegiatan belajar.
+              </p>
+            </div>
+            <div class="space-y-3" data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group">
+              <details data-faq-item class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden">
+                <summary class="w-full flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring text-left">
+                  <span data-design-text-token="headline-sm">Bagaimana cara mengisi KRS?</span>
+                  <span class="material-symbols-outlined faq-chevron text-[24px] text-secondary transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-5 pb-5 pt-3 border-t border-outline-subtle">
+                  <p class="text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                    Masuk ke portal akademik, pilih menu KRS, lalu pilih mata kuliah sesuai jadwal. Pastikan total SKS sesuai batas yang ditentukan.
+                  </p>
+                </div>
+              </details>
+
+              <details data-faq-item class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden">
+                <summary class="w-full flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring text-left">
+                  <span data-design-text-token="headline-sm">Bagaimana cara mengajukan cuti akademik?</span>
+                  <span class="material-symbols-outlined faq-chevron text-[24px] text-secondary transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-5 pb-5 pt-3 border-t border-outline-subtle">
+                  <p class="text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                    Ajukan permohonan melalui portal akademik dan unggah dokumen pendukung. Permohonan akan ditinjau oleh program studi.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- Kategori 2: Administrasi -->
+          <section data-category-section="administrasi" class="space-y-4">
+            <div class="space-y-1">
+              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Administrasi</h2>
+              <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Informasi surat keterangan mahasiswa, transkrip nilai, dan pembaruan data.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <details data-faq-item class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden">
+                <summary class="w-full flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring text-left">
+                  <span data-design-text-token="headline-sm">Bagaimana cara mengajukan transkrip nilai sementara?</span>
+                  <span class="material-symbols-outlined faq-chevron text-[24px] text-secondary transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-5 pb-5 pt-3 border-t border-outline-subtle">
+                  <p class="text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                    Pilih menu Layanan Administrasi pada portal akademik, lalu ajukan permohonan transkrip digital. Dokumen akan diterbitkan dalam format PDF.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- Kategori 3: Layanan Portal -->
+          <section data-category-section="layanan-portal" class="space-y-4">
+            <div class="space-y-1">
+              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Layanan Portal</h2>
+              <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Panduan akses akun mahasiswa, materi kuliah daring, dan kendala teknis.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <details data-faq-item class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden">
+                <summary class="w-full flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring text-left">
+                  <span data-design-text-token="headline-sm">Apa yang harus dilakukan jika lupa kata sandi portal akademik?</span>
+                  <span class="material-symbols-outlined faq-chevron text-[24px] text-secondary transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-5 pb-5 pt-3 border-t border-outline-subtle">
+                  <p class="text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                    Gunakan menu bantuan akses pada halaman masuk portal akademik atau hubungi layanan administrasi program studi Anda.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- Kategori 4: Keuangan -->
+          <section data-category-section="keuangan" class="space-y-4">
+            <div class="space-y-1">
+              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Keuangan</h2>
+              <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Penjelasan jadwal pembayaran biaya kuliah dan konfirmasi tagihan.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <details data-faq-item class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden">
+                <summary class="w-full flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring text-left">
+                  <span data-design-text-token="headline-sm">Kapan batas waktu pembayaran uang kuliah setiap semester?</span>
+                  <span class="material-symbols-outlined faq-chevron text-[24px] text-secondary transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-5 pb-5 pt-3 border-t border-outline-subtle">
+                  <p class="text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                    Jadwal pembayaran tercantum pada kalender akademik dan rincian tagihan di portal akademik sebelum masa pengisian KRS dimulai.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 5. KEADAAN KOSONG (DIBEDAKAN SESUAI KONDISI)              -->
+        <!-- ========================================================= -->
+        <!-- Keadaan 1: Kategori tidak dikenal -->
+        <div
+          id="empty-unknown-category"
+          hidden
+          data-component-id="card-empty"
+          data-component-type="card"
+          data-component-variant="outlined"
+          class="max-w-lg mx-auto rounded-card bg-surface-card border border-dashed border-slate-300 p-10 text-center space-y-4"
+        >
+          <div class="w-12 h-12 rounded-full bg-surface-subtle text-on-surface-muted flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">category</span>
+          </div>
+          <div class="space-y-1.5">
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Kategori tidak ditemukan</h2>
+            <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kategori yang Anda pilih tidak tersedia.</p>
+          </div>
+          <div>
+            <a
+              href="/bantuan"
+              data-reset-filter
+              class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-md transition-colors duration-state-change"
+            >
+              Reset Filter
+            </a>
+          </div>
+        </div>
+
+        <!-- Keadaan 2: Pencarian / kombinasi filter tanpa hasil -->
+        <div
+          id="empty-search-result"
+          hidden
+          data-component-id="card-empty"
+          data-component-type="card"
+          data-component-variant="outlined"
+          class="max-w-lg mx-auto rounded-card bg-surface-card border border-dashed border-slate-300 p-10 text-center space-y-4"
+        >
+          <div class="w-12 h-12 rounded-full bg-surface-subtle text-on-surface-muted flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+          </div>
+          <div class="space-y-1.5">
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">FAQ tidak ditemukan</h2>
+            <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Coba gunakan kata kunci lain atau reset filter untuk melihat semua pertanyaan.</p>
+          </div>
+          <div>
+            <a
+              href="/bantuan"
+              data-reset-filter
+              class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-md transition-colors duration-state-change"
+            >
+              Reset Filter
+            </a>
+          </div>
+        </div>
+
+        <!-- Keadaan 3: Belum ada FAQ terbit sama sekali -->
+        <div
+          id="empty-no-faq"
+          hidden
+          data-component-id="card-empty"
+          data-component-type="card"
+          data-component-variant="outlined"
+          class="max-w-lg mx-auto rounded-card bg-surface-card border border-dashed border-slate-300 p-10 text-center space-y-2"
+        >
+          <div class="w-12 h-12 rounded-full bg-surface-subtle text-on-surface-muted flex items-center justify-center mx-auto mb-2">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">help</span>
+          </div>
+          <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Belum ada FAQ yang tersedia.</h2>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 6. FOOTER PUBLIK                                          -->
+  <!-- ========================================================= -->
+  <footer class="bg-primary text-on-primary network-motif">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <!-- Kolom Identitas -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-3">
+            <span class="w-9 h-9 rounded-control bg-white/10 text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none" />
+                <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none" />
+                <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="font-headline text-headline-sm text-on-primary">Universitas Jarak Jauh</span>
+          </div>
+          <p class="text-body-sm text-slate-300 max-w-sm text-pretty" data-design-text-token="body-sm">
+            Portal informasi resmi kampus daring Universitas Jarak Jauh yang menyediakan akses pendidikan tinggi terpercaya dan mudah dijangkau dari seluruh Indonesia.
+          </p>
+        </div>
+
+        <!-- Kolom Navigasi -->
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Navigasi</h3>
+          <ul class="space-y-1 text-body-sm text-slate-200">
+            <li><a href="#berita" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Berita</a></li>
+            <li><a href="#program-studi" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Program Studi</a></li>
+            <li><a href="#fasilitas" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Fasilitas</a></li>
+            <li><a href="#pusat-bantuan" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Pusat Bantuan</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom Tautan Situs Berkelompok -->
+        <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Layanan Akademik</h3>
+            <ul class="space-y-1 text-body-sm text-slate-200">
+              <li><a href="#portal-akademik" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Portal Akademik</a></li>
+              <li><a href="#perpustakaan-digital" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Perpustakaan Digital</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Informasi</h3>
+            <ul class="space-y-1 text-body-sm text-slate-200">
+              <li><a href="#panduan-mahasiswa-baru" class="inline-flex items-center min-h-[44px] hover:text-white hover:underline underline-offset-4 focus-ring-light rounded-sm">Panduan Mahasiswa Baru</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-caption text-slate-300">
+        <span>© 2026 Universitas Jarak Jauh</span>
+        <span>Portal Informasi Kampus Daring</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Menu hamburger mobile
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          var isHidden = mobileNav.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', String(!isHidden));
+          if (menuIcon) {
+            menuIcon.textContent = isHidden ? 'menu' : 'close';
+          }
+        });
+      }
+
+      // Sinkronisasi pencarian (q) dan kategori (kategori)
+      var searchForm = document.getElementById('faq-search-form');
+      var searchInput = document.getElementById('faq-search-input');
+      var pills = document.querySelectorAll('.kategori-pill');
+      var sections = document.querySelectorAll('[data-category-section]');
+      var emptyUnknown = document.getElementById('empty-unknown-category');
+      var emptySearch = document.getElementById('empty-search-result');
+      var emptyNoFaq = document.getElementById('empty-no-faq');
+      var validCategories = ['', 'akademik', 'administrasi', 'layanan-portal', 'keuangan'];
+
+      var state = { q: '', kategori: '' };
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        state.q = params.get('q') || '';
+        state.kategori = params.get('kategori') || '';
+      } catch (e) {}
+
+      function applyFilter() {
+        if (searchInput) searchInput.value = state.q;
+
+        pills.forEach(function (pill) {
+          var isActive = pill.getAttribute('data-kategori') === state.kategori;
+          pill.setAttribute('aria-pressed', String(isActive));
+          if (isActive) {
+            pill.classList.remove('bg-surface-subtle', 'text-on-surface', 'hover:bg-primary-container');
+            pill.classList.add('bg-secondary', 'text-on-secondary');
+          } else {
+            pill.classList.remove('bg-secondary', 'text-on-secondary');
+            pill.classList.add('bg-surface-subtle', 'text-on-surface', 'hover:bg-primary-container');
+          }
+        });
+
+        var isUnknownCategory = validCategories.indexOf(state.kategori) === -1;
+        var visibleCount = 0;
+        var query = state.q.trim().toLowerCase();
+
+        sections.forEach(function (section) {
+          var cat = section.getAttribute('data-category-section');
+          var catMatch = !isUnknownCategory && (!state.kategori || state.kategori === cat);
+          var sectionVisibleItems = 0;
+
+          var items = section.querySelectorAll('[data-faq-item]');
+          items.forEach(function (item) {
+            var text = item.textContent.toLowerCase();
+            var match = catMatch && (!query || text.indexOf(query) !== -1);
+            item.hidden = !match;
+            if (match) {
+              sectionVisibleItems++;
+              visibleCount++;
+            }
+          });
+
+          section.hidden = sectionVisibleItems === 0;
+        });
+
+        if (emptyUnknown) emptyUnknown.hidden = !isUnknownCategory;
+        if (emptySearch) emptySearch.hidden = isUnknownCategory || visibleCount > 0;
+        if (emptyNoFaq) emptyNoFaq.hidden = true;
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.q = searchInput ? searchInput.value : '';
+          applyFilter();
+        });
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.kategori = pill.getAttribute('data-kategori') || '';
+          applyFilter();
+        });
+      });
+
+      document.querySelectorAll('[data-reset-filter]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          state.q = '';
+          state.kategori = '';
+          applyFilter();
+        });
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

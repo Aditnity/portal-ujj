@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papan Design System — Portal Web Universitas Jarak Jauh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(11, 37, 69, 0.06), 0 1px 3px 0 rgba(11, 37, 69, 0.04);
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #0F766E;
+      outline-offset: 2px;
+    }
+    .focus-ring-light:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .network-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M15 25 L60 15 L105 40 L85 90 L30 95 Z'/%3E%3Cpath d='M60 15 L30 95 M15 25 L85 90'/%3E%3C/g%3E%3Cg fill='%23F59E0B' fill-opacity='0.28'%3E%3Ccircle cx='15' cy='25' r='2.5'/%3E%3Ccircle cx='60' cy='15' r='2.5'/%3E%3Ccircle cx='105' cy='40' r='2.5'/%3E%3Ccircle cx='85' cy='90' r='2.5'/%3E%3Ccircle cx='30' cy='95' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .network-pattern-subtle {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B2545' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M10 20 L55 12 L88 45 L70 85 L22 78 Z'/%3E%3C/g%3E%3Cg fill='%230F766E' fill-opacity='0.12'%3E%3Ccircle cx='10' cy='20' r='2'/%3E%3Ccircle cx='55' cy='12' r='2'/%3E%3Ccircle cx='88' cy='45' r='2'/%3E%3Ccircle cx='70' cy='85' r='2'/%3E%3Ccircle cx='22' cy='78' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="max-w-[1360px] mx-auto px-6 py-10 space-y-12">
+
+    <!-- ========================================================= -->
+    <!-- KEPALA PAPAN DESIGN SYSTEM                                -->
+    <!-- ========================================================= -->
+    <header class="relative overflow-hidden rounded-card bg-primary text-on-primary p-8 md:p-10 card-shadow network-pattern">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span>Papan Gaya Design System · v1.0</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-primary">
+            Portal Web Universitas Jarak Jauh
+          </h1>
+          <p class="text-body-lg text-slate-200 max-w-2xl">
+            Sistem desain untuk situs informasi kampus daring yang terpercaya, modern, dan mudah diakses. Seluruh komponen memenuhi target sentuh minimal 44 px, kontras WCAG AA, dan responsif pada 360 px, 768 px, dan 1280 px.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <div class="px-4 py-2.5 rounded-control bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div class="font-label text-label-sm text-slate-300">Sudut Kartu</div>
+            <div class="font-headline text-headline-sm text-on-primary">16 px</div>
+          </div>
+          <div class="px-4 py-2.5 rounded-control bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div class="font-label text-label-sm text-slate-300">Sudut Tombol &amp; Input</div>
+            <div class="font-headline text-headline-sm text-on-primary">10 px</div>
+          </div>
+          <div class="px-4 py-2.5 rounded-control bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div class="font-label text-label-sm text-slate-300">Target Sentuh Min.</div>
+            <div class="font-headline text-headline-sm text-on-primary">44 px</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 1. PALET WARNA & KONTRAS                                  -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">01 · Fondasi Visual</span>
+          <h2 class="font-headline text-headline-md text-primary mt-1">Palet Warna &amp; Peran Semantik</h2>
+        </div>
+        <p class="text-body-sm text-on-surface-muted max-w-md">
+          Biru tua sebagai jangkar identitas akademik, teal untuk aksi utama, kuning hangat terbatas untuk sorotan berkontras tinggi, serta netral slate dan status semantik.
+        </p>
+      </div>
+
+      <!-- Warna Merek & Aksen -->
+      <div class="space-y-3">
+        <h3 class="font-headline text-headline-sm text-primary">Warna Utama, Pendukung &amp; Aksen</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-card border border-outline-subtle overflow-hidden">
+            <div class="h-24 bg-primary p-4 flex items-end justify-between text-on-primary">
+              <span class="font-label text-label-md">Biru Tua Utama</span>
+              <span class="font-body text-caption bg-white/15 px-2 py-0.5 rounded-sm">#0B2545</span>
+            </div>
+            <div class="p-3.5 bg-surface-card text-body-sm text-on-surface-muted">
+              Header, footer, sidebar admin, heading utama. Teks putih (14.6:1).
+            </div>
+          </div>
+
+          <div class="rounded-card border border-outline-subtle overflow-hidden">
+            <div class="h-24 bg-secondary p-4 flex items-end justify-between text-on-secondary">
+              <span class="font-label text-label-md">Teal Pendukung</span>
+              <span class="font-body text-caption bg-black/25 px-2 py-0.5 rounded-sm">#0F766E</span>
+            </div>
+            <div class="p-3.5 bg-surface-card text-body-sm text-on-surface-muted">
+              Tombol aksi utama, tautan aktif, cincin fokus keyboard. Teks putih (5.4:1).
+            </div>
+          </div>
+
+          <div class="rounded-card border border-outline-subtle overflow-hidden">
+            <div class="h-24 bg-accent p-4 flex items-end justify-between text-on-accent">
+              <span class="font-label text-label-md">Kuning Sorotan</span>
+              <span class="font-body text-caption bg-slate-900/10 px-2 py-0.5 rounded-sm font-medium">#F59E0B</span>
+            </div>
+            <div class="p-3.5 bg-surface-card text-body-sm text-on-surface-muted">
+              Aksen sorotan terbatas. Selalu dipasangkan dengan teks gelap #0F172A (8.7:1).
+            </div>
+          </div>
+
+          <div class="rounded-card border border-outline-subtle overflow-hidden">
+            <div class="h-24 bg-primary-container p-4 flex items-end justify-between text-on-primary-container">
+              <span class="font-label text-label-md">Latar Aksen Lembut</span>
+              <span class="font-body text-caption bg-primary/10 px-2 py-0.5 rounded-sm">#EBF1FF</span>
+            </div>
+            <div class="p-3.5 bg-surface-card text-body-sm text-on-surface-muted">
+              Latar ilustrasi kartu, sorotan aktif ringan, wadah ikon.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Netral Slate -->
+      <div class="space-y-3">
+        <h3 class="font-headline text-headline-sm text-primary">Skala Netral Slate (Terang ke Gelap)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div class="rounded-control border border-outline-subtle overflow-hidden">
+            <div class="h-14 bg-slate-50"></div>
+            <div class="p-2.5 bg-surface-card">
+              <div class="font-label text-label-sm text-on-surface">Slate 50</div>
+              <div class="text-caption text-on-surface-muted">#F8FAFC · Kanvas</div>
+            </div>
+          </div>
+          <div class="rounded-control border border-outline-subtle overflow-hidden">
+            <div class="h-14 bg-slate-100"></div>
+            <div class="p-2.5 bg-surface-card">
+              <div class="font-label text-label-sm text-on-surface">Slate 100</div>
+              <div class="text-caption text-on-surface-muted">#F1F5F9 · Sub-latar</div>
+            </div>
+          </div>
+          <div class="rounded-control border border-outline-subtle overflow-hidden">
+            <div class="h-14 bg-slate-200"></div>
+            <div class="p-2.5 bg-surface-card">
+              <div class="font-label text-label-sm text-on-surface">Slate 200</div>
+              <div class="text-caption text-on-surface-muted">#E2E8F0 · Garis tepi</div>
+            </div>
+          </div>
+          <div class="rounded-control border border-outline-subtle overflow-hidden">
+            <div class="h-14 bg-slate-300"></div>
+            <div class="p-2.5 bg-surface-card">
+              <div class="font-label text-label-sm text-on-surface">Slate 300</div>
+              <div class="text-caption text-on-surface-muted">#CBD5E1 · Pembatas</div>
+            </div>
+          </div>
+          <div class="rounded-control border border-outline-subtle overflow-hidden">
+            <div class="h-14 bg-slate-500"></div>
+            <div class="p-2.5 bg-surface-card">
+              <div class="font-label text-label-sm text-on-surface">Slate 500</div>
+              <div class="text-caption text-on-surface-muted">#64748B · Batas input</div>
+            </div>
+          </div>
+          <div class="rounded-control border border-outline-subtle overflow-hidden">
+            <div class="h-14 bg-slate-700"></div>
+            <div class="p-2.5 bg-surface-card">
+              <div class="font-label text-label-sm text-on-surface">Slate 700</div>
+              <div class="text-caption text-on-surface-muted">#334155 · Teks sekunder</div>
+            </div>
+          </div>
+          <div class="rounded-control border border-outline-subtle overflow-hidden">
+            <div class="h-14 bg-slate-900"></div>
+            <div class="p-2.5 bg-surface-card">
+              <div class="font-label text-label-sm text-on-surface">Slate 900</div>
+              <div class="text-caption text-on-surface-muted">#0F172A · Teks utama</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warna Status -->
+      <div class="space-y-3">
+        <h3 class="font-headline text-headline-sm text-primary">Warna Status Semantik</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="flex items-center gap-3 p-3.5 rounded-control bg-success-container border border-success/20">
+            <span class="w-10 h-10 rounded-control bg-success text-on-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </span>
+            <div>
+              <div class="font-label text-label-md text-on-success-container">Sukses · #15803D</div>
+              <div class="text-caption text-on-success-container">Terbit, Aktif, Simpan berhasil</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-control bg-warning-container border border-warning/20">
+            <span class="w-10 h-10 rounded-control bg-warning text-on-warning flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+            </span>
+            <div>
+              <div class="font-label text-label-md text-on-warning-container">Peringatan · #B45309</div>
+              <div class="text-caption text-on-warning-container">Status Draf, perhatian</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-control bg-error-container border border-error/20">
+            <span class="w-10 h-10 rounded-control bg-error text-on-error flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+            </span>
+            <div>
+              <div class="font-label text-label-md text-on-error-container">Bahaya · #DC2626</div>
+              <div class="text-caption text-on-error-container">Hapus, error validasi</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-control bg-info-container border border-info/20">
+            <span class="w-10 h-10 rounded-control bg-info text-on-info flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            </span>
+            <div>
+              <div class="font-label text-label-md text-on-info-container">Informasi · #0369A1</div>
+              <div class="text-caption text-on-info-container">Pengumuman &amp; panduan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. TIPOGRAFI                                              -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">02 · Tipografi</span>
+          <h2 class="font-headline text-headline-md text-primary mt-1">Skala Plus Jakarta Sans &amp; Inter</h2>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Plus Jakarta Sans · Heading, Navigasi, Tombol</span>
+          <span class="px-3 py-1.5 rounded-full bg-surface-subtle text-on-surface font-body text-label-sm font-medium">Inter · Paragraf, Isi Tabel, Bantuan</span>
+        </div>
+      </div>
+
+      <div class="divide-y divide-outline-subtle">
+        <div class="py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-3">
+            <div class="font-label text-label-md text-secondary">Display Large</div>
+            <div class="text-caption text-on-surface-muted">Plus Jakarta Sans · 44px / 30px mobile</div>
+          </div>
+          <div class="lg:col-span-9 font-headline text-display-lg-mobile md:text-display-lg text-primary">
+            Belajar Tanpa Batas, Raih Masa Depan
+          </div>
+        </div>
+
+        <div class="py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-3">
+            <div class="font-label text-label-md text-secondary">Headline Large &amp; Medium</div>
+            <div class="text-caption text-on-surface-muted">Plus Jakarta Sans · 34px &amp; 24px</div>
+          </div>
+          <div class="lg:col-span-9 space-y-2">
+            <div class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">Program Studi Terakreditasi Nasional</div>
+            <div class="font-headline text-headline-md text-primary">Fasilitas Pembelajaran Daring Terpadu</div>
+          </div>
+        </div>
+
+        <div class="py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-3">
+            <div class="font-label text-label-md text-secondary">Headline Small</div>
+            <div class="text-caption text-on-surface-muted">Plus Jakarta Sans · 18px SemiBold</div>
+          </div>
+          <div class="lg:col-span-9 font-headline text-headline-sm text-primary">
+            Jadwal Penerimaan Mahasiswa Baru Semester Ganjil
+          </div>
+        </div>
+
+        <div class="py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-3">
+            <div class="font-label text-label-md text-secondary">Teks Isi (Body Lg &amp; Md)</div>
+            <div class="text-caption text-on-surface-muted">Inter · 18px &amp; 16px Regular</div>
+          </div>
+          <div class="lg:col-span-9 space-y-2">
+            <p class="text-body-lg text-on-surface">
+              Universitas Jarak Jauh membuka akses pendidikan tinggi berkualitas dari mana saja dengan kurikulum fleksibel dan pendampingan dosen aktif.
+            </p>
+            <p class="text-body-md text-on-surface-muted">
+              Mahasiswa dapat mengakses modul digital, rekaman kuliah, serta layanan administrasi akademik secara daring tanpa batasan wilayah.
+            </p>
+          </div>
+        </div>
+
+        <div class="py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-3">
+            <div class="font-label text-label-md text-secondary">Label &amp; Teks Bantuan</div>
+            <div class="text-caption text-on-surface-muted">Plus Jakarta Sans 13px · Inter 12–14px</div>
+          </div>
+          <div class="lg:col-span-9 flex flex-wrap items-center gap-6">
+            <div>
+              <div class="font-label text-label-md text-on-surface">Label Formulir · Nama Lengkap</div>
+              <div class="text-body-sm text-on-surface-muted">Teks bantuan: Gunakan nama sesuai ijazah terakhir.</div>
+            </div>
+            <div class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              Label Badge · 12px SemiBold
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. HEADER & FOOTER PUBLIK (DESKTOP 1280PX & MOBILE 360PX) -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">03 · Navigasi Publik</span>
+          <h2 class="font-headline text-headline-md text-primary mt-1">Header &amp; Footer Publik (Desktop &amp; Mobile)</h2>
+        </div>
+        <p class="text-body-sm text-on-surface-muted">
+          Perbandingan berdampingan tampilan desktop (1280 px) dan mobile (360 px) dengan menu hamburger interaktif.
+        </p>
+      </div>
+
+      <!-- Header Desktop vs Mobile -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- Desktop Header -->
+        <div class="xl:col-span-8 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary">Header Publik — Desktop (1280 px)</span>
+            <span class="text-caption text-on-surface-muted">Wordmark teks + 4 tautan utama</span>
+          </div>
+          <div class="rounded-card border border-outline-subtle bg-surface-card overflow-hidden card-shadow">
+            <header class="px-6 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-outline-subtle bg-surface-card">
+              <a href="#top" class="inline-flex items-center gap-2.5 min-h-[44px] rounded-control focus-ring">
+                <span class="w-9 h-9 rounded-control bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none"/>
+                    <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+                    <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none"/>
+                    <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="font-headline text-headline-sm text-primary whitespace-nowrap">Universitas Jarak Jauh</span>
+              </a>
+              <nav aria-label="Navigasi Utama Desktop" class="flex flex-wrap items-center gap-1 min-w-0">
+                <a href="#berita" class="inline-flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors">Berita</a>
+                <a href="#prodi" class="inline-flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-secondary bg-secondary-container/60 focus-ring transition-colors" aria-current="page">Program Studi</a>
+                <a href="#fasilitas" class="inline-flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors">Fasilitas</a>
+                <a href="#bantuan" class="inline-flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle hover:text-primary focus-ring transition-colors">Pusat Bantuan</a>
+              </nav>
+            </header>
+            <div class="px-6 py-4 bg-surface text-caption text-on-surface-muted flex items-center justify-between">
+              <span>Breakpoint: 1280 px · Tanpa login pengunjung &amp; tanpa pencarian global</span>
+              <span class="font-label text-secondary">Target sentuh semua tautan ≥ 44 px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Header -->
+        <div class="xl:col-span-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary">Header Publik — Mobile (360 px)</span>
+            <span class="text-caption text-on-surface-muted">Klik ikon untuk uji</span>
+          </div>
+          <div class="max-w-[360px] mx-auto xl:mx-0 rounded-card border border-outline-subtle bg-surface-card overflow-hidden card-shadow">
+            <header class="px-4 py-2.5 flex items-center justify-between gap-2 border-b border-outline-subtle bg-surface-card">
+              <a href="#top" class="inline-flex items-center gap-2 min-h-[44px] rounded-control focus-ring">
+                <span class="w-8 h-8 rounded-control bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="6" cy="7" r="2.2" fill="#F59E0B" stroke="none"/>
+                    <circle cx="18" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+                    <circle cx="12" cy="18" r="2.2" fill="currentColor" stroke="none"/>
+                    <path d="M7.8 8.3L11 16M16.2 8.3L13 16M8.2 7h7.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="font-headline text-label-lg text-primary">Universitas Jarak Jauh</span>
+              </a>
+              <button
+                id="mobileMenuBtn"
+                type="button"
+                aria-expanded="true"
+                aria-controls="mobileNavDrawer"
+                aria-label="Buka menu navigasi"
+                onclick="const d=document.getElementById('mobileNavDrawer'); const open=d.classList.toggle('hidden'); this.setAttribute('aria-expanded', String(!open));"
+                class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-outline-subtle text-primary hover:bg-surface-subtle focus-ring"
+              >
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+              </button>
+            </header>
+            <nav id="mobileNavDrawer" aria-label="Menu Mobile" class="p-3 bg-surface-card space-y-1">
+              <a href="#berita" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle focus-ring">Berita</a>
+              <a href="#prodi" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-secondary bg-secondary-container/60 focus-ring">Program Studi</a>
+              <a href="#fasilitas" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle focus-ring">Fasilitas</a>
+              <a href="#bantuan" class="flex items-center min-h-[44px] px-3.5 rounded-control font-label text-label-lg text-on-surface hover:bg-surface-subtle focus-ring">Pusat Bantuan</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Desktop vs Mobile -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start pt-4">
+        <!-- Footer Desktop -->
+        <div class="xl:col-span-8 space-y-3">
+          <div class="font-label text-label-md text-primary">Footer Publik — Desktop (1280 px)</div>
+          <footer class="rounded-card bg-primary text-on-primary p-8 card-shadow network-pattern">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-6 border-b border-white/15">
+              <div class="md:col-span-5 space-y-3">
+                <div class="font-headline text-headline-sm text-on-primary">Universitas Jarak Jauh</div>
+                <p class="text-body-sm text-slate-300">
+                  Portal informasi resmi kampus daring terpercaya untuk calon mahasiswa, mahasiswa aktif, dan mitra akademik di seluruh Indonesia.
+                </p>
+                <div class="text-caption text-slate-300">
+                  Jl. Pendidikan Terbuka No. 12, Jakarta Selatan · info@ujj.ac.id
+                </div>
+              </div>
+              <div class="md:col-span-3 space-y-2.5">
+                <div class="font-label text-label-md text-accent">Navigasi Portal</div>
+                <ul class="space-y-1 text-body-sm text-slate-200">
+                  <li><a href="#berita" class="inline-flex items-center min-h-[36px] hover:text-white underline-offset-4 hover:underline focus-ring-light rounded-sm">Berita</a></li>
+                  <li><a href="#prodi" class="inline-flex items-center min-h-[36px] hover:text-white underline-offset-4 hover:underline focus-ring-light rounded-sm">Program Studi</a></li>
+                  <li><a href="#fasilitas" class="inline-flex items-center min-h-[36px] hover:text-white underline-offset-4 hover:underline focus-ring-light rounded-sm">Fasilitas</a></li>
+                  <li><a href="#bantuan" class="inline-flex items-center min-h-[36px] hover:text-white underline-offset-4 hover:underline focus-ring-light rounded-sm">Pusat Bantuan</a></li>
+                </ul>
+              </div>
+              <div class="md:col-span-4 space-y-4">
+                <div class="space-y-1.5">
+                  <div class="font-label text-label-md text-accent">Tautan Situs · Akademik</div>
+                  <ul class="space-y-1 text-body-sm text-slate-200">
+                    <li><a href="#lms" class="hover:text-white hover:underline focus-ring-light rounded-sm">Portal Pembelajaran Daring</a></li>
+                    <li><a href="#perpustakaan" class="hover:text-white hover:underline focus-ring-light rounded-sm">Perpustakaan Digital</a></li>
+                  </ul>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="font-label text-label-md text-accent">Tautan Situs · Layanan</div>
+                  <ul class="space-y-1 text-body-sm text-slate-200">
+                    <li><a href="#kalender" class="hover:text-white hover:underline focus-ring-light rounded-sm">Kalender Akademik</a></li>
+                    <li><a href="#akreditasi" class="hover:text-white hover:underline focus-ring-light rounded-sm">Informasi Akreditasi</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 flex flex-wrap items-center justify-between gap-2 text-caption text-slate-300">
+              <span>© 2026 Universitas Jarak Jauh. Seluruh hak cipta dilindungi.</span>
+              <span>Aksesibilitas WCAG AA</span>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Footer Mobile -->
+        <div class="xl:col-span-4 space-y-3">
+          <div class="font-label text-label-md text-primary">Footer Publik — Mobile (360 px)</div>
+          <footer class="max-w-[360px] mx-auto xl:mx-0 rounded-card bg-primary text-on-primary p-6 card-shadow space-y-5">
+            <div class="space-y-2">
+              <div class="font-headline text-headline-sm text-on-primary">Universitas Jarak Jauh</div>
+              <p class="text-body-sm text-slate-300">Kampus daring terpercaya untuk pendidikan tinggi tanpa batas wilayah.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-3 border-t border-white/15">
+              <div class="space-y-1.5">
+                <div class="font-label text-label-sm text-accent">Navigasi</div>
+                <div class="flex flex-col gap-1 text-body-sm text-slate-200">
+                  <a href="#berita" class="py-1">Berita</a>
+                  <a href="#prodi" class="py-1">Program Studi</a>
+                  <a href="#fasilitas" class="py-1">Fasilitas</a>
+                  <a href="#bantuan" class="py-1">Pusat Bantuan</a>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="font-label text-label-sm text-accent">Tautan Situs</div>
+                <div class="flex flex-col gap-1 text-body-sm text-slate-200">
+                  <a href="#lms" class="py-1">Portal Belajar</a>
+                  <a href="#perpus" class="py-1">Perpustakaan</a>
+                  <a href="#kalender" class="py-1">Kalender</a>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-white/15 text-caption text-slate-300">
+              © 2026 Universitas Jarak Jauh
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. TOMBOL & KEADAAN INTERAKTIF                            -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">04 · Tombol &amp; Keadaan</span>
+          <h2 class="font-headline text-headline-md text-primary mt-1">Varian Tombol (Normal, Hover, Fokus, Nonaktif)</h2>
+        </div>
+        <p class="text-body-sm text-on-surface-muted">
+          Sudut 10 px, tinggi minimal 44 px, font Plus Jakarta Sans SemiBold.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[720px]">
+          <thead>
+            <tr class="border-b border-outline-subtle text-label-md font-label text-primary">
+              <th class="py-3 pr-4">Varian</th>
+              <th class="py-3 px-4">Normal</th>
+              <th class="py-3 px-4">Hover</th>
+              <th class="py-3 px-4">Fokus Keyboard</th>
+              <th class="py-3 pl-4">Nonaktif</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-subtle">
+            <!-- Primer -->
+            <tr>
+              <td class="py-4 pr-4">
+                <div class="font-label text-label-md text-primary">Primer</div>
+                <div class="text-caption text-on-surface-muted">Aksi utama (#0F766E)</div>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-lg transition-colors">
+                  Simpan Perubahan
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-secondary-hover text-on-secondary font-label text-label-lg shadow-sm">
+                  Simpan Perubahan
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-secondary text-on-secondary font-label text-label-lg ring-2 ring-secondary ring-offset-2 ring-offset-surface-card">
+                  Simpan Perubahan
+                </button>
+              </td>
+              <td class="py-4 pl-4">
+                <button type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-slate-200 text-slate-500 font-label text-label-lg cursor-not-allowed">
+                  Simpan Perubahan
+                </button>
+              </td>
+            </tr>
+
+            <!-- Sekunder -->
+            <tr>
+              <td class="py-4 pr-4">
+                <div class="font-label text-label-md text-primary">Sekunder</div>
+                <div class="text-caption text-on-surface-muted">Aksi pendamping</div>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-surface-card text-primary border border-slate-300 hover:bg-primary-container focus-ring font-label text-label-lg transition-colors">
+                  Jelajahi Program Studi
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-primary-container text-primary border border-primary/30 font-label text-label-lg">
+                  Jelajahi Program Studi
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-surface-card text-primary border border-slate-300 font-label text-label-lg ring-2 ring-secondary ring-offset-2 ring-offset-surface-card">
+                  Jelajahi Program Studi
+                </button>
+              </td>
+              <td class="py-4 pl-4">
+                <button type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-slate-100 text-slate-500 border border-slate-200 font-label text-label-lg cursor-not-allowed">
+                  Jelajahi Program Studi
+                </button>
+              </td>
+            </tr>
+
+            <!-- Teks -->
+            <tr>
+              <td class="py-4 pr-4">
+                <div class="font-label text-label-md text-primary">Tombol Teks</div>
+                <div class="text-caption text-on-surface-muted">Aksi ringan / tautan</div>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-control text-secondary hover:bg-secondary-container/50 focus-ring font-label text-label-lg transition-colors">
+                  Cari di Pusat Bantuan
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-control text-secondary bg-secondary-container/60 font-label text-label-lg">
+                  Cari di Pusat Bantuan
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-control text-secondary font-label text-label-lg ring-2 ring-secondary ring-offset-2 ring-offset-surface-card">
+                  Cari di Pusat Bantuan
+                </button>
+              </td>
+              <td class="py-4 pl-4">
+                <button type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-control text-slate-500 font-label text-label-lg cursor-not-allowed">
+                  Cari di Pusat Bantuan
+                </button>
+              </td>
+            </tr>
+
+            <!-- Bahaya -->
+            <tr>
+              <td class="py-4 pr-4">
+                <div class="font-label text-label-md text-error">Tombol Bahaya</div>
+                <div class="text-caption text-on-surface-muted">Aksi destruktif</div>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-error text-on-error hover:bg-error-hover focus-ring font-label text-label-lg transition-colors">
+                  Hapus Kategori
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-error-hover text-on-error font-label text-label-lg shadow-sm">
+                  Hapus Kategori
+                </button>
+              </td>
+              <td class="py-4 px-4">
+                <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-error text-on-error font-label text-label-lg ring-2 ring-error ring-offset-2 ring-offset-surface-card">
+                  Hapus Kategori
+                </button>
+              </td>
+              <td class="py-4 pl-4">
+                <button type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-control bg-slate-200 text-slate-500 font-label text-label-lg cursor-not-allowed">
+                  Hapus Kategori
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. KONTROL FORMULIR                                       -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">05 · Formulir</span>
+          <h2 class="font-headline text-headline-md text-primary mt-1">Input, Textarea, Select, Toggle &amp; Unggah Gambar</h2>
+        </div>
+        <p class="text-body-sm text-on-surface-muted">
+          Sudut 10 px, tinggi minimal 44 px, pesan bantuan di bawah input, dan error validasi kontras tinggi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Kolom Kiri -->
+        <div class="space-y-5">
+          <!-- Input Teks Normal + Pesan Bantuan -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Nama Program Studi</span>
+            <input
+              type="text"
+              placeholder="Contoh: S1 Manajemen Pendidikan Daring"
+              class="min-h-[44px] w-full rounded-control border border-slate-500 bg-surface-card px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-slate-500 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20"
+            />
+            <span class="text-body-sm text-on-surface-muted">Pesan bantuan: Masukkan nama resmi sesuai SK akreditasi.</span>
+          </label>
+
+          <!-- Input Error Validasi -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Tautan Situs Eksternal</span>
+            <input
+              type="url"
+              value="portal-belajar.ujj"
+              aria-invalid="true"
+              class="min-h-[44px] w-full rounded-control border-2 border-error bg-surface-card px-3.5 py-2.5 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20"
+            />
+            <span role="alert" class="inline-flex items-center gap-1.5 text-body-sm text-error font-medium">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span>Alamat tautan harus diawali dengan https:// yang valid.</span>
+            </span>
+          </label>
+
+          <!-- Select -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Kategori FAQ</span>
+            <select class="min-h-[44px] w-full rounded-control border border-slate-500 bg-surface-card px-3.5 py-2.5 text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20">
+              <option>Pendaftaran Mahasiswa Baru</option>
+              <option>Perkuliahan &amp; Ujian Daring</option>
+              <option>Biaya Pendidikan &amp; Beasiswa</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Kolom Kanan -->
+        <div class="space-y-5">
+          <!-- Textarea -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Ringkasan Berita Kampus</span>
+            <textarea
+              rows="3"
+              placeholder="Tulis ringkasan singkat berita untuk ditampilkan pada kartu pratinjau..."
+              class="w-full rounded-control border border-slate-500 bg-surface-card px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-slate-500 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20"
+            ></textarea>
+          </label>
+
+          <!-- Toggle Aktif / Nonaktif -->
+          <div class="p-4 rounded-control border border-outline-subtle bg-surface flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="font-label text-label-md text-on-surface">Status Publikasi Konten</div>
+              <div class="text-body-sm text-on-surface-muted">Tampilkan langsung di portal publik Universitas Jarak Jauh</div>
+            </div>
+            <div class="flex items-center gap-5">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer min-h-[44px]">
+                <input type="checkbox" checked class="sr-only peer" />
+                <span class="relative w-12 h-7 rounded-full bg-slate-300 peer-checked:bg-secondary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-6 after:h-6 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"></span>
+                <span class="font-label text-label-md text-secondary">Aktif</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer min-h-[44px]">
+                <input type="checkbox" class="sr-only peer" />
+                <span class="relative w-12 h-7 rounded-full bg-slate-300 peer-checked:bg-secondary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-6 after:h-6 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"></span>
+                <span class="font-label text-label-md text-on-surface-muted">Nonaktif</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Area Unggah Gambar -->
+          <div class="space-y-1.5">
+            <span class="font-label text-label-md text-on-surface">Area Unggah Gambar Sampul</span>
+            <label class="flex flex-col items-center justify-center gap-2 p-5 rounded-control border-2 border-dashed border-slate-300 bg-surface hover:border-secondary hover:bg-secondary-container/20 cursor-pointer transition-colors min-h-[112px]">
+              <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud_upload</span>
+              </span>
+              <span class="font-label text-label-md text-primary">Pilih berkas gambar atau seret ke sini</span>
+              <span class="text-caption text-on-surface-muted">Format JPG, PNG, atau WebP · Maksimal 2 MB (rasio 16:9)</span>
+              <input type="file" accept="image/*" class="sr-only" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. KARTU KONTEN, BADGE STATUS & EMPTY STATE               -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">06 · Kartu &amp; Status</span>
+          <h2 class="font-headline text-headline-md text-primary mt-1">Kartu Konten, Badge Status &amp; Empty State</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terbit</span>
+          <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Draf</span>
+          <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Aktif</span>
+          <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-label text-label-sm">Nonaktif</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kartu Konten 1: Terbit -->
+        <article class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden flex flex-col">
+          <div class="h-44 bg-primary relative flex items-center justify-center network-pattern p-5">
+            <div class="text-center space-y-1.5">
+              <span class="inline-flex w-11 h-11 rounded-full bg-accent text-on-accent items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+              </span>
+              <div class="font-label text-label-sm text-slate-200">Ilustrasi Kampus Daring</div>
+            </div>
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terbit</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="font-label text-label-sm text-secondary">Program Studi · S1</div>
+              <h3 class="font-headline text-headline-sm text-primary">Belajar Tanpa Batas, Raih Masa Depan</h3>
+              <p class="text-body-sm text-on-surface-muted">
+                Program sarjana berbasis pembelajaran jarak jauh dengan modul digital terstruktur dan bimbingan dosen tetap.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-outline-subtle flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Aktif</span>
+              <a href="#prodi" class="inline-flex items-center gap-1 min-h-[44px] px-2 font-label text-label-md text-secondary hover:underline focus-ring rounded-control">
+                <span>Jelajahi Program Studi</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartu Konten 2: Draf & Nonaktif -->
+        <article class="rounded-card bg-surface-card border border-outline-subtle card-shadow overflow-hidden flex flex-col">
+          <div class="h-44 bg-primary-container relative flex items-center justify-center network-pattern-subtle p-5">
+            <div class="text-center space-y-1.5">
+              <span class="inline-flex w-11 h-11 rounded-full bg-primary text-on-primary items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">computer</span>
+              </span>
+              <div class="font-label text-label-sm text-primary">Pratinjau Fasilitas</div>
+            </div>
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Draf</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="font-label text-label-sm text-on-surface-muted">Fasilitas Kampus</div>
+              <h3 class="font-headline text-headline-sm text-primary">Laboratorium Virtual &amp; Perpustakaan</h3>
+              <p class="text-body-sm text-on-surface-muted">
+                Akses simulasi praktikum daring dan ribuan koleksi jurnal ilmiah terindeks untuk seluruh mahasiswa.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-outline-subtle flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-label text-label-sm">Nonaktif</span>
+              <button type="button" class="inline-flex items-center min-h-[44px] px-3 rounded-control font-label text-label-md text-primary hover:bg-surface-subtle focus-ring">
+                Sunting Konten
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartu Kosong / Empty State -->
+        <div class="rounded-card bg-surface border border-dashed border-slate-300 p-8 flex flex-col items-center justify-center text-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-surface-card border border-outline-subtle flex items-center justify-center text-on-surface-muted">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inbox</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-primary">Belum ada berita diterbitkan</h3>
+          <p class="text-body-sm text-on-surface-muted max-w-xs">
+            Tambahkan artikel berita baru melalui panel admin agar tampil pada halaman informasi publik.
+          </p>
+          <button type="button" class="mt-1 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-control bg-secondary text-on-secondary hover:bg-secondary-hover focus-ring font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Tambah Berita</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. ALERT, DIALOG KONFIRMASI, ACCORDION FAQ & TABEL ADMIN  -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-8">
+      <div class="border-b border-outline-subtle pb-5">
+        <span class="font-label text-label-sm uppercase tracking-wider text-secondary">07 · Umpan Balik &amp; Data</span>
+        <h2 class="font-headline text-headline-md text-primary mt-1">Alert, Dialog Konfirmasi Hapus, Accordion FAQ &amp; Tabel Admin</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Alert & Dialog Konfirmasi -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="space-y-3">
+            <h3 class="font-headline text-headline-sm text-primary">Alert Status</h3>
+            <div role="status" class="flex items-start gap-3 p-4 rounded-card bg-success-container text-on-success-container border border-success/20">
+              <span class="material-symbols-outlined text-[22px] text-success shrink-0" aria-hidden="true">check_circle</span>
+              <div class="text-body-sm"><strong class="font-semibold">Berhasil:</strong> Perubahan pada halaman Program Studi telah disimpan.</div>
+            </div>
+            <div role="alert" class="flex items-start gap-3 p-4 rounded-card bg-error-container text-on-error-container border border-error/20">
+              <span class="material-symbols-outlined text-[22px] text-error shrink-0" aria-hidden="true">error</span>
+              <div class="text-body-sm"><strong class="font-semibold">Gagal menghapus:</strong> Kategori tidak dapat dihapus karena masih memiliki 3 FAQ.</div>
+            </div>
+            <div role="alert" class="flex items-start gap-3 p-4 rounded-card bg-info-container text-on-info-container border border-info/20">
+              <span class="material-symbols-outlined text-[22px] text-info shrink-0" aria-hidden="true">info</span>
+              <div class="text-body-sm"><strong class="font-semibold">Informasi:</strong> Perubahan urutan Hero Slide akan langsung terlihat di beranda.</div>
+            </div>
+          </div>
+
+          <!-- Dialog Konfirmasi Hapus -->
+          <div class="space-y-3">
+            <h3 class="font-headline text-headline-sm text-primary">Dialog Konfirmasi Hapus</h3>
+            <div role="dialog" aria-labelledby="dialogTitle" class="rounded-card bg-surface-card border border-outline-subtle p-6 card-shadow space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">delete_forever</span>
+                </div>
+                <div class="space-y-1">
+                  <h4 id="dialogTitle" class="font-headline text-headline-sm text-primary">Hapus Tautan Situs?</h4>
+                  <p class="text-body-sm text-on-surface-muted">
+                    Tindakan ini akan menghapus tautan <strong>Portal Pembelajaran Daring</strong> dari footer publik secara permanen.
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-end gap-3 pt-2">
+                <button type="button" class="min-h-[44px] px-4 rounded-control border border-slate-300 bg-surface-card text-primary hover:bg-surface-subtle focus-ring font-label text-label-md">
+                  Batal
+                </button>
+                <button type="button" class="min-h-[44px] px-4 rounded-control bg-error text-on-error hover:bg-error-hover focus-ring font-label text-label-md">
+                  Ya, Hapus Tautan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion FAQ -->
+        <div class="lg:col-span-6 space-y-3">
+          <h3 class="font-headline text-headline-sm text-primary">Accordion FAQ (Klik untuk Buka-Tutup)</h3>
+          <div class="space-y-3">
+            <details open class="rounded-card bg-surface border border-outline-subtle overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring">
+                <span>Bagaimana cara mendaftar sebagai mahasiswa baru?</span>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-outline-subtle bg-surface-card text-body-sm text-on-surface-muted">
+                Calon mahasiswa dapat membaca panduan lengkap pada halaman Program Studi dan mengikuti jadwal pendaftaran gelombang berjalan yang tertera di portal.
+              </div>
+            </details>
+
+            <details class="rounded-card bg-surface border border-outline-subtle overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring">
+                <span>Apakah jadwal kuliah dapat diikuti sambil bekerja?</span>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-outline-subtle bg-surface-card text-body-sm text-on-surface-muted">
+                Ya, materi perkuliahan tersedia secara asinkronus sehingga mahasiswa dapat mengatur waktu belajar secara fleksibel.
+              </div>
+            </details>
+
+            <details class="rounded-card bg-surface border border-outline-subtle overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 min-h-[44px] px-5 py-4 cursor-pointer list-none font-headline text-headline-sm text-primary hover:bg-surface-subtle focus-ring">
+                <span>Di mana saya dapat menemukan informasi biaya kuliah?</span>
+                <span class="material-symbols-outlined faq-chevron text-[22px] text-secondary transition-transform" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-outline-subtle bg-surface-card text-body-sm text-on-surface-muted">
+                Rincian biaya pendidikan tersedia pada halaman masing-masing Program Studi serta bagian Pusat Bantuan.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Admin -->
+      <div class="space-y-3 pt-2">
+        <h3 class="font-headline text-headline-sm text-primary">Tabel Admin</h3>
+        <div class="rounded-card border border-outline-subtle overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead class="bg-surface-subtle border-b border-outline-subtle">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-primary">Nama Kategori FAQ</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-primary">Jumlah FAQ</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-primary">Status</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-primary text-right">Aksi Baris</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-subtle text-body-sm">
+              <tr class="hover:bg-surface">
+                <td class="px-5 py-3 font-medium text-on-surface">Pendaftaran &amp; Seleksi</td>
+                <td class="px-5 py-3 text-on-surface-muted">3 FAQ</td>
+                <td class="px-5 py-3"><span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Aktif</span></td>
+                <td class="px-5 py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" class="min-h-[44px] px-3 rounded-control font-label text-label-md text-secondary hover:bg-secondary-container/40 focus-ring">Ubah</button>
+                    <button type="button" class="min-h-[44px] px-3 rounded-control font-label text-label-md text-error hover:bg-error-container/60 focus-ring">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-5 py-3 font-medium text-on-surface">Fasilitas Laboratorium Virtual</td>
+                <td class="px-5 py-3 text-on-surface-muted">0 FAQ</td>
+                <td class="px-5 py-3"><span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-label text-label-sm">Nonaktif</span></td>
+                <td class="px-5 py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" class="min-h-[44px] px-3 rounded-control font-label text-label-md text-secondary hover:bg-secondary-container/40 focus-ring">Ubah</button>
+                    <button type="button" class="min-h-[44px] px-3 rounded-control font-label text-label-md text-error hover:bg-error-container/60 focus-ring">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. SHELL ADMIN (DESKTOP & MOBILE BERDAMPINGAN)            -->
+    <!-- ========================================================= -->
+    <section class="rounded-card bg-surface-card border border-outline-subtle p-8 card-shadow space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-subtle pb-5">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-secondary">08 · Shell Admin</span>
+          <h2 class="font-headline text-headline-md text-primary mt-1">Sidebar Biru Tua &amp; Topbar Admin (Desktop &amp; Mobile)</h2>
+        </div>
+        <p class="text-body-sm text-on-surface-muted">
+          Menampilkan seluruh 10 menu CMS inti, identitas Admin, dan tombol Keluar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- Admin Shell Desktop -->
+        <div class="xl:col-span-8 space-y-3">
+          <div class="font-label text-label-md text-primary">Shell Admin — Desktop (1280 px)</div>
+          <div class="rounded-card border border-outline-subtle overflow-hidden card-shadow flex bg-surface min-h-[460px]">
+            <!-- Sidebar Biru Tua -->
+            <aside aria-label="Menu Admin" class="w-60 bg-primary text-on-primary p-4 flex flex-col shrink-0">
+              <div class="px-3 py-2.5 mb-3 border-b border-white/15">
+                <div class="font-headline text-label-lg text-on-primary">Panel Pengelola</div>
+                <div class="text-caption text-slate-300">Universitas Jarak Jauh</div>
+              </div>
+              <nav class="flex-1 space-y-1 text-label-md font-label">
+                <a href="#dasbor" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control bg-secondary text-on-secondary focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                  <span>Dasbor</span>
+                </a>
+                <a href="#berita" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">newspaper</span>
+                  <span>Berita</span>
+                </a>
+                <a href="#halaman" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                  <span>Halaman</span>
+                </a>
+                <a href="#prodi" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+                  <span>Program Studi</span>
+                </a>
+                <a href="#fasilitas" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+                  <span>Fasilitas</span>
+                </a>
+                <a href="#hero" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_carousel</span>
+                  <span>Hero Slide</span>
+                </a>
+                <a href="#testimoni" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_quote</span>
+                  <span>Testimoni</span>
+                </a>
+                <a href="#tautan" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+                  <span>Tautan Situs</span>
+                </a>
+                <a href="#kategori-faq" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder</span>
+                  <span>Kategori FAQ</span>
+                </a>
+                <a href="#faq" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-control text-slate-200 hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+                  <span>FAQ</span>
+                </a>
+              </nav>
+            </aside>
+
+            <!-- Area Konten + Topbar -->
+            <div class="flex-1 flex flex-col">
+              <div class="px-6 py-3 bg-surface-card border-b border-outline-subtle flex items-center justify-between gap-4">
+                <div class="font-headline text-headline-sm text-primary">Dasbor Portal</div>
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-subtle text-primary font-label text-label-md">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+                    <span>Admin</span>
+                  </div>
+                  <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-control border border-slate-300 bg-surface-card text-primary hover:bg-error-container hover:text-error hover:border-error/30 focus-ring font-label text-label-md transition-colors">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                    <span>Keluar</span>
+                  </button>
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-center items-center text-center gap-2">
+                <div class="font-label text-label-md text-on-surface-muted">Area Kerja Konten Admin</div>
+                <p class="text-body-sm text-on-surface-muted max-w-sm">
+                  Menampilkan ringkasan konten, formulir penyuntingan, dan tabel pengelolaan sesuai menu sidebar aktif.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Shell Mobile -->
+        <div class="xl:col-span-4 space-y-3">
+          <div class="font-label text-label-md text-primary">Shell Admin — Mobile (360 px)</div>
+          <div class="max-w-[360px] mx-auto xl:mx-0 rounded-card border border-outline-subtle overflow-hidden card-shadow bg-surface">
+            <div class="px-4 py-2.5 bg-primary text-on-primary flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" aria-label="Buka menu admin" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control hover:bg-white/10 focus-ring-light">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+                </button>
+                <span class="font-headline text-label-lg">Admin</span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-control bg-white/10 hover:bg-white/20 text-on-primary focus-ring-light font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span>Keluar</span>
+              </button>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="font-label text-label-sm text-on-surface-muted">Laci Navigasi Admin (Mobile)</div>
+              <div class="rounded-card bg-primary text-on-primary p-3 grid grid-cols-2 gap-1.5 font-label text-label-sm">
+                <span class="px-3 py-2.5 rounded-control bg-secondary text-on-secondary">Dasbor</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Berita</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Halaman</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Program Studi</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Fasilitas</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Hero Slide</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Testimoni</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Tautan Situs</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">Kategori FAQ</span>
+                <span class="px-3 py-2.5 rounded-control text-slate-200">FAQ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
