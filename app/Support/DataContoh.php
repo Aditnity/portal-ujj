@@ -161,6 +161,119 @@ class DataContoh
         return $items;
     }
 
+    /* ------------------------------------------------------------------
+     * Akses data contoh untuk panel admin (termasuk draf/nonaktif).
+     * ------------------------------------------------------------------ */
+
+    public static function adminPosts(): array
+    {
+        return self::semuaPosts();
+    }
+
+    public static function adminPages(): array
+    {
+        return self::semuaPages();
+    }
+
+    public static function adminStudyPrograms(): array
+    {
+        return self::urutkan(self::semuaStudyPrograms());
+    }
+
+    public static function adminFacilities(): array
+    {
+        return self::urutkan(self::semuaFacilities());
+    }
+
+    public static function adminHeroSlides(): array
+    {
+        return self::urutkan(self::semuaHeroSlides());
+    }
+
+    public static function adminTestimonials(): array
+    {
+        return self::urutkan(self::semuaTestimonials());
+    }
+
+    public static function adminSiteLinks(): array
+    {
+        return self::urutkan(self::semuaSiteLinks());
+    }
+
+    public static function adminFaqCategories(): array
+    {
+        return self::urutkan(self::semuaFaqCategories());
+    }
+
+    public static function adminFaqs(): array
+    {
+        return self::urutkan(self::semuaFaqs());
+    }
+
+    public static function findPost(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaPosts(), $id);
+    }
+
+    public static function findPage(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaPages(), $id);
+    }
+
+    public static function findStudyProgram(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaStudyPrograms(), $id);
+    }
+
+    public static function findFacility(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaFacilities(), $id);
+    }
+
+    public static function findHeroSlide(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaHeroSlides(), $id);
+    }
+
+    public static function findTestimonial(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaTestimonials(), $id);
+    }
+
+    public static function findSiteLink(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaSiteLinks(), $id);
+    }
+
+    public static function findFaqCategory(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaFaqCategories(), $id);
+    }
+
+    public static function findFaq(int $id): ?array
+    {
+        return self::cariBerdasarkanId(self::semuaFaqs(), $id);
+    }
+
+    public static function faqCountByCategory(int $categoryId): int
+    {
+        return count(array_filter(
+            self::semuaFaqs(),
+            fn (array $faq) => $faq['faq_category_id'] === $categoryId
+        ));
+    }
+
+    private static function cariBerdasarkanId(array $items, int $id): ?array
+    {
+        foreach ($items as $item) {
+            if ($item['id'] === $id) {
+                return $item;
+            }
+        }
+
+        return null;
+    }
+
     private static function semuaHeroSlides(): array
     {
         return [

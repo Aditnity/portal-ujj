@@ -290,6 +290,6 @@ class PortalPublikTest extends TestCase
         $this->post('/program-studi')->assertStatus(405);
         $this->delete('/fasilitas/perpustakaan-digital')->assertStatus(405);
         $this->put('/halaman/portal-akademik')->assertStatus(405);
-        $this->get('/admin/login')->assertNotFound();
+        $this->get('/admin/login')->assertOk()->assertSee('Masuk Panel Admin');
     }
 }

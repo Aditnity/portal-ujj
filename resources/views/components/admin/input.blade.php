@@ -1,0 +1,47 @@
+@props([
+    'label',
+    'name',
+    'value' => '',
+    'placeholder' => '',
+    'help' => null,
+    'required' => false,
+    'type' => 'text',
+    'id' => null,
+])
+
+@php
+    $fieldId = $id ?? 'field-'.$name;
+    $currentValue = old($name, $value);
+    $hasError = $errors->has($name);
+    $describedBy = $hasError ? $fieldId.'-error' : ($help ? $fieldId.'-help' : null);
+    $fieldClass = 'min-h-[44px] w-full rounded-control border bg-surface-card px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-slate-500 focus:outline-none focus:ring-2 '
+        .($hasError
+            ? 'border-error focus:border-error focus:ring-error/20'
+            : 'border-slate-500 focus:border-secondary focus:ring-secondary/20');
+@endphp
+
+<label for="{{ $fieldId }}" class="flex flex-col gap-1.5">
+    <span class="font-label text-label-md text-on-surface">
+        {{ $label }}
+        @if ($required)
+            <span class="text-error" aria-hidden="true">*</span>
+        @endif
+    </span>
+    <input
+        id="{{ $fieldId }}"
+        type="{{ $type }}"
+        name="{{ $name }}"
+        value="{{ $currentValue }}"
+        placeholder="{{ $placeholder }}"
+        @if ($required) required @endif
+        @if ($hasError) aria-invalid="true" @endif
+        @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+        {{ $attributes->merge(['class' => $fieldClass]) }}
+    />
+    @if ($hasError)
+        <span id="{{ $fieldId }}-error" role="alert" class="text-body-sm text-error">{{ $errors->first($name) }}</span>
+    @endif
+    @if ($help)
+        <span id="{{ $fieldId }}-help" class="text-body-sm text-on-surface-muted">{{ $help }}</span>
+    @endif
+</label>
