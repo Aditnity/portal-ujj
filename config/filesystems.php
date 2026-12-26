@@ -1,5 +1,25 @@
 <?php
 
+$awsEndpoint = env('AWS_ENDPOINT');
+$awsBucket = env('AWS_BUCKET');
+$awsUrl = env('AWS_URL');
+
+if (
+    is_string($awsEndpoint) && is_string($awsBucket) && $awsBucket !== ''
+    && preg_match('#^https?://([a-z0-9-]+)(?:\.storage)?\.supabase\.co(?:/|$)#i', $awsEndpoint, $matches)
+) {
+    $supabasePublicBase = 'https://'.$matches[1].'.supabase.co/storage/v1/object/public/'.$awsBucket;
+
+    if (! is_string($awsUrl) || trim($awsUrl) === '') {
+        $awsUrl = $supabasePublicBase;
+    } elseif (
+        preg_match('#^https?://[a-z0-9-]+(?:\.storage)?\.supabase\.co(?:/|$)#i', $awsUrl)
+        && ! str_contains(rtrim($awsUrl, '/'), '/'.$awsBucket)
+    ) {
+        $awsUrl = rtrim($awsUrl, '/').'/'.$awsBucket;
+    }
+}
+
 return [
 
     /*
@@ -64,11 +84,11 @@ return [
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
             'region' => env('AWS_DEFAULT_REGION'),
-            'bucket' => env('AWS_BUCKET'),
-            'url' => env('AWS_URL'),
-            'endpoint' => env('AWS_ENDPOINT'),
+            'bucket' => $awsBucket,
+            'url' => $awsUrl,
+            'endpoint' => $awsEndpoint,
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
+            'throw' => env('AWS_THROW', true),
             'report' => false,
         ],
 
