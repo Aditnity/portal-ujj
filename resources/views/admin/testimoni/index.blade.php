@@ -3,7 +3,7 @@
 @section('title', 'Testimoni — Panel Admin UJJ')
 
 @section('content')
-    <div x-data="{ modalOpen: false }" class="space-y-8">
+    <div x-data="{ modalOpen: false, deleteAction: '' }" class="space-y-8">
         <x-admin.page-header title="Testimoni" description="Kelola testimoni yang tampil di beranda, urutan, dan status aktifnya.">
             <a
                 href="{{ route('admin.testimoni.create') }}"
@@ -40,7 +40,7 @@
                                         <div class="flex items-start gap-3">
                                             @if ($testimonial['photo'])
                                                 <img
-                                                    src="{{ $testimonial['photo'] }}"
+                                                    src="{{ $testimonial->photo_url }}"
                                                     alt="Foto {{ $testimonial['name'] }}"
                                                     class="w-12 h-12 rounded-full object-cover border border-outline-subtle shrink-0"
                                                 />
@@ -75,7 +75,7 @@
                                             </a>
                                             <button
                                                 type="button"
-                                                x-on:click="modalOpen = true"
+                                                x-on:click="deleteAction = '{{ route('admin.testimoni.destroy', $testimonial['id']) }}'; modalOpen = true"
                                                 class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
                                             >
                                                 Hapus

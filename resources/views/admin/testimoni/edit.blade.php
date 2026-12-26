@@ -12,10 +12,10 @@
 
     <form
         class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-6"
+        action="{{ route('admin.testimoni.update', $testimonial['id']) }}"
         method="POST"
+        enctype="multipart/form-data"
         novalidate
-        x-data="{}"
-        x-on:submit.prevent
     >
         @csrf
         @method('PUT')
@@ -50,7 +50,7 @@
             label="Foto (opsional)"
             name="photo"
             shape="circle"
-            :currentImage="$testimonial['photo']"
+            :currentImage="$testimonial->photo_url"
             :currentAlt="'Foto '.$testimonial['name']"
             help="JPG, PNG, atau WebP. Maksimal 2 MB."
             actionLabel="Ganti Foto"

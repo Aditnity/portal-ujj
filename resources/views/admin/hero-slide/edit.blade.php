@@ -12,10 +12,10 @@
 
     <form
         class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-6"
+        action="{{ route('admin.hero-slide.update', $slide['id']) }}"
         method="POST"
+        enctype="multipart/form-data"
         novalidate
-        x-data="{}"
-        x-on:submit.prevent
     >
         @csrf
         @method('PUT')
@@ -40,7 +40,7 @@
         <x-admin.image-upload
             label="Gambar"
             name="image"
-            :currentImage="$slide['image']"
+            :currentImage="$slide->image_url"
             :currentAlt="'Gambar slide '.$slide['title']"
             help="Wajib diisi. JPG, PNG, atau WebP. Maksimal 2 MB."
             :removable="false"

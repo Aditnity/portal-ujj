@@ -3,7 +3,7 @@
 @section('title', 'Kategori FAQ — Panel Admin UJJ')
 
 @section('content')
-    <div x-data="{ modalOpen: false }" class="space-y-8">
+    <div x-data="{ modalOpen: false, deleteAction: '' }" class="space-y-8">
         <x-admin.page-header title="Kategori FAQ" description="Kelola kategori untuk mengelompokkan pertanyaan di Pusat Bantuan.">
             <a
                 href="{{ route('admin.kategori-faq.create') }}"
@@ -35,7 +35,7 @@
                         <tbody class="divide-y divide-outline-subtle">
                             @foreach ($categories as $category)
                                 @php
-                                    $jumlahFaq = \App\Support\DataContoh::faqCountByCategory($category['id']);
+                                    $jumlahFaq = $category->faqs_count;
                                 @endphp
                                 <tr class="hover:bg-surface/80 transition-colors duration-state-change">
                                     <td class="px-5 py-4 align-top font-label text-label-md text-primary tabular-nums">{{ $category['sort_order'] }}</td>
@@ -54,7 +54,7 @@
                                             </a>
                                             <button
                                                 type="button"
-                                                x-on:click="modalOpen = true"
+                                                x-on:click="deleteAction = '{{ route('admin.kategori-faq.destroy', $category['id']) }}'; modalOpen = true"
                                                 class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
                                             >
                                                 Hapus

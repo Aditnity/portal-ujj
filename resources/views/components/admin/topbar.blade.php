@@ -19,12 +19,15 @@
             <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">account_circle</span>
             <span>Admin UJJ</span>
         </div>
-        <a
-            href="{{ route('admin.login') }}"
-            class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-control border border-slate-300 bg-surface-card text-primary hover:bg-error-container hover:text-error hover:border-error/30 focus-ring font-label text-label-md transition-colors duration-state-change"
-        >
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
-            <span>Keluar</span>
-        </a>
+        <form action="{{ route('admin.logout') }}" method="POST">
+            @csrf
+            <button
+                type="submit"
+                class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-control border border-slate-300 bg-surface-card text-primary hover:bg-error-container hover:text-error hover:border-error/30 focus-ring font-label text-label-md transition-colors duration-state-change"
+            >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span>Keluar</span>
+            </button>
+        </form>
     </div>
 </header>

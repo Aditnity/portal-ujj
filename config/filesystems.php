@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Media Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk yang dipakai untuk seluruh unggahan gambar konten. Default-nya S3
+    | (Supabase Storage) dan dapat diganti lewat environment MEDIA_DISK.
+    |
+    */
+
+    'media_disk' => env('MEDIA_DISK', 's3'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |

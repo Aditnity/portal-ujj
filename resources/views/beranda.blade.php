@@ -17,7 +17,7 @@
             @foreach ($heroSlides as $slide)
                 <div x-show="active === {{ $loop->index }}" x-cloak x-transition.opacity.duration.220ms class="absolute inset-0">
                     <img
-                        src="{{ $slide['image'] }}"
+                        src="{{ $slide->image_url }}"
                         alt="{{ $slide['title'] }}"
                         class="w-full h-full object-cover object-center"
                     />
@@ -135,7 +135,7 @@
                             <footer class="pt-4 border-t border-outline-subtle flex items-center gap-4">
                                 @if ($testimonial['photo'])
                                     <img
-                                        src="{{ $testimonial['photo'] }}"
+                                        src="{{ $testimonial->photo_url }}"
                                         alt="Foto {{ $testimonial['name'] }}"
                                         class="w-12 h-12 rounded-full object-cover border border-outline-subtle shrink-0"
                                     />

@@ -70,7 +70,7 @@
                     </x-admin.alert>
                 @endif
 
-                <form class="space-y-5" method="POST" novalidate x-data="{}" x-on:submit.prevent>
+                <form class="space-y-5" action="{{ route('admin.login.store') }}" method="POST" novalidate>
                     @csrf
 
                     <label for="login-email" class="flex flex-col gap-1.5">

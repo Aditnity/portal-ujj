@@ -3,7 +3,7 @@
 @section('title', 'Tautan Situs — Panel Admin UJJ')
 
 @section('content')
-    <div x-data="{ modalOpen: false }" class="space-y-8">
+    <div x-data="{ modalOpen: false, deleteAction: '' }" class="space-y-8">
         <x-admin.page-header title="Tautan Situs" description="Kelola tautan yang tampil di footer, grup, dan urutannya.">
             <a
                 href="{{ route('admin.site-link.create') }}"
@@ -59,7 +59,7 @@
                                             </a>
                                             <button
                                                 type="button"
-                                                x-on:click="modalOpen = true"
+                                                x-on:click="deleteAction = '{{ route('admin.site-link.destroy', $link['id']) }}'; modalOpen = true"
                                                 class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
                                             >
                                                 Hapus

@@ -20,7 +20,7 @@ use App\Http\Controllers\ProgramStudiController;
 use Illuminate\Support\Facades\Route;
 
 /* --------------------------------------------------------------------------
- * Rute Publik
+ * Rute Publik (hanya GET)
  * -------------------------------------------------------------------------- */
 
 Route::get('/', BerandaController::class)->name('beranda');
@@ -39,48 +39,37 @@ Route::get('/fasilitas/{slug}', [FasilitasController::class, 'show'])->name('fas
 Route::get('/bantuan', [BantuanController::class, 'index'])->name('bantuan.index');
 
 /* --------------------------------------------------------------------------
- * Rute Admin (Praktikum 8: tampilan dengan data contoh, belum ada autentikasi
- * dan belum ada aksi tulis ke database)
+ * Rute Admin
  * -------------------------------------------------------------------------- */
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'create'])->name('login');
+    Route::post('/login', [AdminAuthController::class, 'store'])->name('login.store');
 
-    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
 
-    Route::get('/berita', [AdminBeritaController::class, 'index'])->name('berita.index');
-    Route::get('/berita/create', [AdminBeritaController::class, 'create'])->name('berita.create');
-    Route::get('/berita/{id}/edit', [AdminBeritaController::class, 'edit'])->whereNumber('id')->name('berita.edit');
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/halaman', [AdminHalamanController::class, 'index'])->name('halaman.index');
-    Route::get('/halaman/create', [AdminHalamanController::class, 'create'])->name('halaman.create');
-    Route::get('/halaman/{id}/edit', [AdminHalamanController::class, 'edit'])->whereNumber('id')->name('halaman.edit');
+        $resources = [
+            'berita' => AdminBeritaController::class,
+            'halaman' => AdminHalamanController::class,
+            'program-studi' => AdminProgramStudiController::class,
+            'fasilitas' => AdminFasilitasController::class,
+            'hero-slide' => AdminHeroSlideController::class,
+            'testimoni' => AdminTestimoniController::class,
+            'site-link' => AdminSiteLinkController::class,
+            'kategori-faq' => AdminKategoriFaqController::class,
+            'faq' => AdminFaqController::class,
+        ];
 
-    Route::get('/program-studi', [AdminProgramStudiController::class, 'index'])->name('program-studi.index');
-    Route::get('/program-studi/create', [AdminProgramStudiController::class, 'create'])->name('program-studi.create');
-    Route::get('/program-studi/{id}/edit', [AdminProgramStudiController::class, 'edit'])->whereNumber('id')->name('program-studi.edit');
-
-    Route::get('/fasilitas', [AdminFasilitasController::class, 'index'])->name('fasilitas.index');
-    Route::get('/fasilitas/create', [AdminFasilitasController::class, 'create'])->name('fasilitas.create');
-    Route::get('/fasilitas/{id}/edit', [AdminFasilitasController::class, 'edit'])->whereNumber('id')->name('fasilitas.edit');
-
-    Route::get('/hero-slide', [AdminHeroSlideController::class, 'index'])->name('hero-slide.index');
-    Route::get('/hero-slide/create', [AdminHeroSlideController::class, 'create'])->name('hero-slide.create');
-    Route::get('/hero-slide/{id}/edit', [AdminHeroSlideController::class, 'edit'])->whereNumber('id')->name('hero-slide.edit');
-
-    Route::get('/testimoni', [AdminTestimoniController::class, 'index'])->name('testimoni.index');
-    Route::get('/testimoni/create', [AdminTestimoniController::class, 'create'])->name('testimoni.create');
-    Route::get('/testimoni/{id}/edit', [AdminTestimoniController::class, 'edit'])->whereNumber('id')->name('testimoni.edit');
-
-    Route::get('/site-link', [AdminSiteLinkController::class, 'index'])->name('site-link.index');
-    Route::get('/site-link/create', [AdminSiteLinkController::class, 'create'])->name('site-link.create');
-    Route::get('/site-link/{id}/edit', [AdminSiteLinkController::class, 'edit'])->whereNumber('id')->name('site-link.edit');
-
-    Route::get('/kategori-faq', [AdminKategoriFaqController::class, 'index'])->name('kategori-faq.index');
-    Route::get('/kategori-faq/create', [AdminKategoriFaqController::class, 'create'])->name('kategori-faq.create');
-    Route::get('/kategori-faq/{id}/edit', [AdminKategoriFaqController::class, 'edit'])->whereNumber('id')->name('kategori-faq.edit');
-
-    Route::get('/faq', [AdminFaqController::class, 'index'])->name('faq.index');
-    Route::get('/faq/create', [AdminFaqController::class, 'create'])->name('faq.create');
-    Route::get('/faq/{id}/edit', [AdminFaqController::class, 'edit'])->whereNumber('id')->name('faq.edit');
+        foreach ($resources as $uri => $controller) {
+            Route::get("/{$uri}", [$controller, 'index'])->name("{$uri}.index");
+            Route::get("/{$uri}/create", [$controller, 'create'])->name("{$uri}.create");
+            Route::post("/{$uri}", [$controller, 'store'])->name("{$uri}.store");
+            Route::get("/{$uri}/{id}/edit", [$controller, 'edit'])->whereNumber('id')->name("{$uri}.edit");
+            Route::match(['put', 'patch'], "/{$uri}/{id}", [$controller, 'update'])->whereNumber('id')->name("{$uri}.update");
+            Route::delete("/{$uri}/{id}", [$controller, 'destroy'])->whereNumber('id')->name("{$uri}.destroy");
+        }
+    });
 });

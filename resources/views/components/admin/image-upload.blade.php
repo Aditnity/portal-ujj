@@ -18,7 +18,10 @@
     $describedBy = $hasError ? $inputId.'-error' : ($help ? $inputId.'-help' : null);
 @endphp
 
-<div class="space-y-2">
+<div
+    class="space-y-2"
+    x-data="{ removeImage: {{ old('remove_'.$name) ? 'true' : 'false' }} }"
+>
     <div class="font-label text-label-md text-on-surface">
         {{ $label }}
         @if ($required)
@@ -49,12 +52,17 @@
                     @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
                 />
                 @if ($removable)
+                    <input type="hidden" name="remove_{{ $name }}" x-bind:value="removeImage ? '1' : '0'" value="{{ old('remove_'.$name, '0') }}" />
                     <button
                         type="button"
+                        x-on:click="removeImage = !removeImage"
+                        x-bind:aria-pressed="removeImage.toString()"
+                        aria-pressed="false"
                         class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
+                        x-bind:class="removeImage ? 'bg-error-container/60' : ''"
                     >
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
-                        <span>{{ $removeLabel }}</span>
+                        <span x-text="removeImage ? 'Batalkan Hapus' : '{{ $removeLabel }}'">{{ $removeLabel }}</span>
                     </button>
                 @endif
             </div>

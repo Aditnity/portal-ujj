@@ -3,7 +3,7 @@
 @section('title', 'Program Studi — Panel Admin UJJ')
 
 @section('content')
-    <div x-data="{ modalOpen: false }" class="space-y-8">
+    <div x-data="{ modalOpen: false, deleteAction: '' }" class="space-y-8">
         <x-admin.page-header title="Program Studi" description="Kelola program studi dan urutan tampilnya di halaman publik.">
             <a
                 href="{{ route('admin.program-studi.create') }}"
@@ -40,7 +40,7 @@
                                         <div class="flex items-start gap-3">
                                             @if ($program['image'])
                                                 <img
-                                                    src="{{ $program['image'] }}"
+                                                    src="{{ $program->image_url }}"
                                                     alt="Ilustrasi {{ $program['name'] }}"
                                                     class="w-16 h-12 rounded-control object-cover border border-outline-subtle shrink-0"
                                                 />
@@ -72,7 +72,7 @@
                                             </a>
                                             <button
                                                 type="button"
-                                                x-on:click="modalOpen = true"
+                                                x-on:click="deleteAction = '{{ route('admin.program-studi.destroy', $program['id']) }}'; modalOpen = true"
                                                 class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
                                             >
                                                 Hapus

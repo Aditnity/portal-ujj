@@ -4,7 +4,7 @@
 
 @section('content')
     @php
-        $opsiKategori = array_column($categories, 'name', 'id');
+        $opsiKategori = $categories->pluck('name', 'id')->all();
     @endphp
 
     <x-admin.page-header
@@ -16,10 +16,9 @@
 
     <form
         class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-6"
+        action="{{ route('admin.faq.store') }}"
         method="POST"
         novalidate
-        x-data="{}"
-        x-on:submit.prevent
     >
         @csrf
 

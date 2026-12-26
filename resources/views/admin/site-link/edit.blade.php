@@ -12,10 +12,9 @@
 
     <form
         class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-6"
+        action="{{ route('admin.site-link.update', $link['id']) }}"
         method="POST"
         novalidate
-        x-data="{}"
-        x-on:submit.prevent
     >
         @csrf
         @method('PUT')

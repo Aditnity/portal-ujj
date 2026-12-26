@@ -2,22 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DataContoh;
+use App\Models\Facility;
 
 class FasilitasController extends Controller
 {
     public function index()
     {
         return view('fasilitas.index', [
-            'facilities' => DataContoh::facilities(),
+            'facilities' => Facility::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get(),
         ]);
     }
 
     public function show(string $slug)
     {
-        $facility = DataContoh::facilityBySlug($slug);
-
-        abort_if($facility === null, 404);
+        $facility = Facility::query()
+            ->where('is_active', true)
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('fasilitas.show', [
             'facility' => $facility,

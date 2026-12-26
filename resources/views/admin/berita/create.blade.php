@@ -12,10 +12,10 @@
 
     <form
         class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-6"
+        action="{{ route('admin.berita.store') }}"
         method="POST"
+        enctype="multipart/form-data"
         novalidate
-        x-data="{}"
-        x-on:submit.prevent
     >
         @csrf
 

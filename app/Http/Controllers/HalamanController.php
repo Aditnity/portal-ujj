@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DataContoh;
+use App\Models\Page;
 
 class HalamanController extends Controller
 {
     public function show(string $slug)
     {
-        $page = DataContoh::pageBySlug($slug);
-
-        abort_if($page === null, 404);
+        $page = Page::query()
+            ->where('status', 'published')
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('halaman.show', [
             'page' => $page,

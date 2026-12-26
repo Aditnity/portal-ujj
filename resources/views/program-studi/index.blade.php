@@ -18,7 +18,7 @@
                             @if ($program['image'])
                                 <div class="aspect-video w-full overflow-hidden bg-primary-container">
                                     <img
-                                        src="{{ $program['image'] }}"
+                                        src="{{ $program->image_url }}"
                                         alt="Ilustrasi {{ $program['name'] }}"
                                         class="w-full h-full object-cover object-center"
                                     />

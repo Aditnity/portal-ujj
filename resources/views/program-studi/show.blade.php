@@ -29,7 +29,7 @@
                     <figure>
                         <div class="aspect-video w-full rounded-card overflow-hidden border border-outline-subtle bg-primary-container">
                             <img
-                                src="{{ $program['image'] }}"
+                                src="{{ $program->image_url }}"
                                 alt="Ilustrasi {{ $program['name'] }}"
                                 class="w-full h-full object-cover object-center"
                             />

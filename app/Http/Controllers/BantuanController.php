@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DataContoh;
+use App\Models\Faq;
+use App\Models\FaqCategory;
 use Illuminate\Http\Request;
 
 class BantuanController extends Controller
@@ -12,39 +13,53 @@ class BantuanController extends Controller
         $kategoriSlug = trim((string) $request->query('kategori', ''));
         $kataKunci = trim((string) $request->query('q', ''));
 
-        $publicCategories = DataContoh::publicFaqCategories();
-        $publishedFaqs = DataContoh::publishedFaqs();
+        $publicCategories = FaqCategory::query()
+            ->whereHas('faqs', fn ($query) => $query->where('status', 'published'))
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
         $kategoriTidakDikenal = $kategoriSlug !== ''
-            && ! in_array($kategoriSlug, array_column($publicCategories, 'slug'), true);
+            && ! $publicCategories->contains('slug', $kategoriSlug);
 
         $sections = [];
 
         if (! $kategoriTidakDikenal) {
-            foreach ($publicCategories as $category) {
-                if ($kategoriSlug !== '' && $category['slug'] !== $kategoriSlug) {
-                    continue;
-                }
+            $targetCategories = $kategoriSlug !== ''
+                ? $publicCategories->where('slug', $kategoriSlug)->values()
+                : $publicCategories;
 
-                $faqs = array_values(array_filter($publishedFaqs, function (array $faq) use ($category, $kataKunci) {
-                    if ($faq['faq_category_id'] !== $category['id']) {
-                        return false;
+            $targetCategories->load([
+                'faqs' => function ($query) use ($kataKunci) {
+                    $query->where('status', 'published')
+                        ->orderBy('sort_order')
+                        ->orderBy('id');
+
+                    if ($kataKunci !== '') {
+                        $pattern = '%'.self::escapeLike(mb_strtolower($kataKunci)).'%';
+
+                        $query->where(function ($sub) use ($pattern) {
+                            $sub->whereRaw("LOWER(question) LIKE ? ESCAPE '!'", [$pattern])
+                                ->orWhereRaw("LOWER(answer) LIKE ? ESCAPE '!'", [$pattern]);
+                        });
                     }
+                },
+            ]);
 
-                    return DataContoh::cocokKataKunci($faq, $kataKunci);
-                }));
-
-                if ($faqs !== []) {
+            foreach ($targetCategories as $category) {
+                if ($category->faqs->isNotEmpty()) {
                     $sections[] = [
                         'category' => $category,
-                        'faqs' => $faqs,
+                        'faqs' => $category->faqs,
                     ];
                 }
             }
         }
 
-        $totalHasil = array_sum(array_map(fn (array $section) => count($section['faqs']), $sections));
-        $belumAdaFaq = $publishedFaqs === [] && $kategoriSlug === '' && $kataKunci === '';
+        $totalHasil = array_sum(array_map(fn (array $section) => $section['faqs']->count(), $sections));
+        $belumAdaFaq = $kategoriSlug === ''
+            && $kataKunci === ''
+            && Faq::query()->where('status', 'published')->doesntExist();
 
         return view('bantuan.index', [
             'publicCategories' => $publicCategories,
@@ -55,5 +70,14 @@ class BantuanController extends Controller
             'totalHasil' => $totalHasil,
             'belumAdaFaq' => $belumAdaFaq,
         ]);
+    }
+
+    private static function escapeLike(string $value): string
+    {
+        $value = str_replace('!', '!!', $value);
+        $value = str_replace('%', '!%', $value);
+        $value = str_replace('_', '!_', $value);
+
+        return $value;
     }
 }

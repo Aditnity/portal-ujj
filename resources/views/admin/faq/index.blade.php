@@ -1,9 +1,9 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'FAQ — Panel Admin UJJ')
 
 @section('content')
-    <div x-data="{ modalOpen: false }" class="space-y-8">
+    <div x-data="{ modalOpen: false, deleteAction: '' }" class="space-y-8">
         <x-admin.page-header title="FAQ" description="Kelola pertanyaan, jawaban, kategori, urutan, dan status terbit FAQ.">
             <a
                 href="{{ route('admin.faq.create') }}"
@@ -36,7 +36,7 @@
                         <tbody class="divide-y divide-outline-subtle">
                             @foreach ($faqs as $faq)
                                 @php
-                                    $kategori = \App\Support\DataContoh::findFaqCategory($faq['faq_category_id']);
+                                    $kategori = $faq->category;
                                 @endphp
                                 <tr class="hover:bg-surface/80 transition-colors duration-state-change">
                                     <td class="px-5 py-4 align-top font-label text-label-md text-primary tabular-nums">{{ $faq['sort_order'] }}</td>
@@ -44,7 +44,7 @@
                                         <p class="font-label text-label-lg text-primary">{{ $faq['question'] }}</p>
                                         <p class="mt-1 text-body-sm text-on-surface-muted line-clamp-1">{{ $faq['answer'] }}</p>
                                     </td>
-                                    <td class="px-5 py-4 align-top text-body-sm text-on-surface-muted">{{ $kategori['name'] ?? '—' }}</td>
+                                    <td class="px-5 py-4 align-top text-body-sm text-on-surface-muted">{{ $kategori?->name ?? '' }}</td>
                                     <td class="px-5 py-4 align-top">
                                         @if ($faq['status'] === 'published')
                                             <x-admin.badge tone="success">Terbit</x-admin.badge>
@@ -62,7 +62,7 @@
                                             </a>
                                             <button
                                                 type="button"
-                                                x-on:click="modalOpen = true"
+                                                x-on:click="deleteAction = '{{ route('admin.faq.destroy', $faq['id']) }}'; modalOpen = true"
                                                 class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
                                             >
                                                 Hapus

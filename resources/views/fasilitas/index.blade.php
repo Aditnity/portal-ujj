@@ -18,7 +18,7 @@
                             @if ($facility['image'])
                                 <div class="aspect-video w-full overflow-hidden bg-primary-container">
                                     <img
-                                        src="{{ $facility['image'] }}"
+                                        src="{{ $facility->image_url }}"
                                         alt="Ilustrasi {{ $facility['name'] }}"
                                         class="w-full h-full object-cover object-center"
                                     />

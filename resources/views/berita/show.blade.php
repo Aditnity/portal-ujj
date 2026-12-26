@@ -43,7 +43,7 @@
                     <figure>
                         <div class="aspect-video w-full rounded-card overflow-hidden border border-outline-subtle bg-primary-container">
                             <img
-                                src="{{ $post['cover_image'] }}"
+                                src="{{ $post->cover_image_url }}"
                                 alt="{{ $post['title'] }}"
                                 class="w-full h-full object-cover object-center"
                             />

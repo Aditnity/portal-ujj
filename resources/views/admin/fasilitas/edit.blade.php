@@ -12,10 +12,10 @@
 
     <form
         class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-6"
+        action="{{ route('admin.fasilitas.update', $facility['id']) }}"
         method="POST"
+        enctype="multipart/form-data"
         novalidate
-        x-data="{}"
-        x-on:submit.prevent
     >
         @csrf
         @method('PUT')
@@ -50,7 +50,7 @@
         <x-admin.image-upload
             label="Gambar (opsional)"
             name="image"
-            :currentImage="$facility['image']"
+            :currentImage="$facility->image_url"
             :currentAlt="'Ilustrasi '.$facility['name']"
             help="JPG, PNG, atau WebP. Maksimal 2 MB."
         />

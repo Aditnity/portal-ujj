@@ -2,11 +2,28 @@
 
 namespace Tests\Feature;
 
-use App\Support\DataContoh;
+use App\Models\Facility;
+use App\Models\Faq;
+use App\Models\FaqCategory;
+use App\Models\Page;
+use App\Models\Post;
+use App\Models\SiteLink;
+use App\Models\StudyProgram;
+use Database\Seeders\KontenSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PortalPublikTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(KontenSeeder::class);
+    }
+
     public function test_beranda_menampilkan_hero_testimoni_dan_tautan_aktif(): void
     {
         $response = $this->get('/');
@@ -49,6 +66,27 @@ class PortalPublikTest extends TestCase
         $this->get('/berita/berita-tidak-dikenal')->assertNotFound();
     }
 
+    public function test_urutan_berita_publik_memakai_published_at_menurun_lalu_id_menurun(): void
+    {
+        Post::query()->create([
+            'user_id' => Post::query()->firstOrFail()->user_id,
+            'title' => 'Berita Terbit Lebih Baru',
+            'slug' => 'berita-terbit-lebih-baru',
+            'excerpt' => 'Ringkasan.',
+            'body' => 'Isi berita terbaru.',
+            'status' => 'published',
+            'published_at' => '2026-07-02 09:00:00',
+        ]);
+
+        $this->get('/berita')
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Berita Terbit Lebih Baru',
+                'Pendaftaran Semester Ganjil 2026/2027 Resmi Dibuka',
+                'Workshop Karier Digital untuk Mahasiswa Daring',
+            ]);
+    }
+
     public function test_program_studi_mengikuti_urutan_dan_hanya_terbit(): void
     {
         $this->get('/program-studi')
@@ -66,6 +104,48 @@ class PortalPublikTest extends TestCase
 
         $this->get('/program-studi/program-studi-draf')->assertNotFound();
         $this->get('/program-studi/tidak-ada')->assertNotFound();
+    }
+
+    public function test_program_studi_dan_fasilitas_mengurutkan_sort_order_lalu_id(): void
+    {
+        StudyProgram::query()->create([
+            'name' => 'Program Prioritas',
+            'slug' => 'program-prioritas',
+            'description' => 'Program dengan urutan paling awal.',
+            'status' => 'published',
+            'sort_order' => 0,
+        ]);
+        StudyProgram::query()->create([
+            'name' => 'Program Prioritas Kedua',
+            'slug' => 'program-prioritas-kedua',
+            'description' => 'Program dengan urutan sama dan id lebih besar.',
+            'status' => 'published',
+            'sort_order' => 0,
+        ]);
+
+        Facility::query()->create([
+            'name' => 'Fasilitas Prioritas',
+            'slug' => 'fasilitas-prioritas',
+            'description' => 'Fasilitas dengan urutan paling awal.',
+            'sort_order' => 0,
+            'is_active' => true,
+        ]);
+
+        $this->get('/program-studi')
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Program Prioritas',
+                'Program Prioritas Kedua',
+                'Sistem Informasi',
+            ]);
+
+        $this->get('/fasilitas')
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Fasilitas Prioritas',
+                'Perpustakaan Digital',
+                'Laboratorium Komputer Virtual',
+            ]);
     }
 
     public function test_fasilitas_hanya_menampilkan_yang_aktif(): void
@@ -151,7 +231,6 @@ class PortalPublikTest extends TestCase
             ->assertSee('Bagaimana cara mengajukan transkrip nilai sementara?')
             ->assertDontSee('Bagaimana cara mengisi KRS?');
 
-        // Pencarian juga mencakup kolom jawaban dan tidak membedakan huruf besar/kecil.
         $this->get('/bantuan?q=pdf')
             ->assertOk()
             ->assertSee('Bagaimana cara mengajukan transkrip nilai sementara?');
@@ -161,13 +240,11 @@ class PortalPublikTest extends TestCase
             ->assertSee('Bagaimana cara mengisi KRS?')
             ->assertSee('value="krs"', false);
 
-        // Kata kunci hanya spasi diperlakukan sebagai tanpa pencarian.
         $this->get('/bantuan?q=%20%20')
             ->assertOk()
             ->assertSee('Bagaimana cara mengisi KRS?')
             ->assertSee('Bagaimana cara mengajukan transkrip nilai sementara?');
 
-        // Kombinasi kategori dan kata kunci (AND).
         $this->get('/bantuan?kategori=akademik&q=cuti')
             ->assertOk()
             ->assertSee('Bagaimana cara mengajukan cuti akademik?')
@@ -181,24 +258,22 @@ class PortalPublikTest extends TestCase
 
     public function test_setiap_kategori_publik_memiliki_minimal_dua_faq_terbit(): void
     {
-        $categories = DataContoh::publicFaqCategories();
+        $categories = FaqCategory::query()
+            ->whereHas('faqs', fn ($query) => $query->where('status', 'published'))
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
         $this->assertSame(
             ['Akademik', 'Administrasi', 'Layanan Portal', 'Keuangan'],
-            array_column($categories, 'name')
+            $categories->pluck('name')->all()
         );
 
-        $publishedFaqs = DataContoh::publishedFaqs();
-
         foreach ($categories as $category) {
-            $jumlah = count(array_filter(
-                $publishedFaqs,
-                fn (array $faq) => $faq['faq_category_id'] === $category['id']
-            ));
+            $jumlah = $category->faqs()->where('status', 'published')->count();
+            $this->assertGreaterThanOrEqual(2, $jumlah, "Kategori {$category->name} minimal memiliki 2 FAQ terbit.");
 
-            $this->assertGreaterThanOrEqual(2, $jumlah, "Kategori {$category['name']} minimal memiliki 2 FAQ terbit.");
-
-            $response = $this->get('/bantuan?kategori='.$category['slug']);
+            $response = $this->get('/bantuan?kategori='.$category->slug);
             $response->assertOk();
             $response->assertDontSee('Kategori tidak ditemukan');
             $response->assertDontSee('FAQ tidak ditemukan');
@@ -262,7 +337,6 @@ class PortalPublikTest extends TestCase
             ->assertSee('Reset Filter')
             ->assertDontSee('Bagaimana cara mengisi KRS?');
 
-        // Karakter % tidak boleh berperan sebagai wildcard SQL.
         $this->get('/bantuan?q=%25')
             ->assertOk()
             ->assertSee('FAQ tidak ditemukan')
@@ -274,6 +348,43 @@ class PortalPublikTest extends TestCase
             ->assertDontSee('Bagaimana cara mengisi KRS?');
     }
 
+    public function test_urutan_faq_mengikuti_sort_order_lalu_id_dan_hanya_terbit(): void
+    {
+        $category = FaqCategory::query()->where('slug', 'akademik')->firstOrFail();
+
+        $pertama = Faq::query()->create([
+            'faq_category_id' => $category->id,
+            'question' => 'Pertanyaan Urutan Nol Pertama',
+            'answer' => 'Jawaban pertama.',
+            'sort_order' => 0,
+            'status' => 'published',
+        ]);
+        Faq::query()->create([
+            'faq_category_id' => $category->id,
+            'question' => 'Pertanyaan Urutan Nol Kedua',
+            'answer' => 'Jawaban kedua.',
+            'sort_order' => 0,
+            'status' => 'published',
+        ]);
+        Faq::query()->create([
+            'faq_category_id' => $category->id,
+            'question' => 'Pertanyaan Draf Urutan Nol',
+            'answer' => 'Jawaban draf.',
+            'sort_order' => 0,
+            'status' => 'draft',
+        ]);
+
+        $response = $this->get('/bantuan?kategori=akademik')->assertOk();
+        $response->assertSeeInOrder([
+            'Pertanyaan Urutan Nol Pertama',
+            'Pertanyaan Urutan Nol Kedua',
+            'Bagaimana cara mengisi KRS?',
+        ]);
+        $response->assertDontSee('Pertanyaan Draf Urutan Nol');
+
+        $this->assertNotNull($pertama->id);
+    }
+
     public function test_parameter_pencarian_di_escape_pada_output(): void
     {
         $response = $this->get('/bantuan?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E');
@@ -281,6 +392,58 @@ class PortalPublikTest extends TestCase
         $response->assertOk();
         $response->assertDontSee('<script>alert(1)</script>', false);
         $response->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
+    }
+
+    public function test_konten_publik_di_escape_sebagai_teks(): void
+    {
+        $post = Post::query()->create([
+            'user_id' => Post::query()->firstOrFail()->user_id,
+            'title' => 'Judul <script>alert("x")</script>',
+            'slug' => 'uji-escape-html',
+            'excerpt' => 'Ringkasan <b>aman</b>',
+            'body' => 'Isi <img src=x onerror=alert(1)> berita.',
+            'status' => 'published',
+            'published_at' => '2026-07-03 08:00:00',
+        ]);
+
+        $this->get('/berita/'.$post->slug)
+            ->assertOk()
+            ->assertDontSee('<script>alert("x")</script>', false)
+            ->assertSee('Judul &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;', false)
+            ->assertDontSee('<img src=x onerror=alert(1)>', false)
+            ->assertSee('&lt;img src=x onerror=alert(1)&gt;', false);
+    }
+
+    public function test_state_kosong_pada_halaman_publik(): void
+    {
+        Post::query()->where('status', 'published')->delete();
+        $this->get('/berita')
+            ->assertOk()
+            ->assertSee('Belum ada berita yang diterbitkan.');
+
+        StudyProgram::query()->where('status', 'published')->delete();
+        $this->get('/program-studi')
+            ->assertOk()
+            ->assertSee('Belum ada program studi yang diterbitkan.');
+
+        Facility::query()->where('is_active', true)->delete();
+        $this->get('/fasilitas')
+            ->assertOk()
+            ->assertSee('Belum ada fasilitas yang ditampilkan.');
+
+        Faq::query()->delete();
+        $this->get('/bantuan')
+            ->assertOk()
+            ->assertSee('Belum ada FAQ yang tersedia.');
+    }
+
+    public function test_konten_publik_tidak_menampilkan_tautan_admin(): void
+    {
+        foreach (['/', '/berita', '/program-studi', '/fasilitas', '/bantuan'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertDontSee('/admin');
+        }
     }
 
     public function test_rute_publik_hanya_menerima_get(): void

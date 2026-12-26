@@ -3,38 +3,49 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Support\DataContoh;
+use App\Models\Facility;
+use App\Models\Faq;
+use App\Models\Post;
+use App\Models\StudyProgram;
+use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        $posts = DataContoh::adminPosts();
-        $programs = DataContoh::adminStudyPrograms();
-        $facilities = DataContoh::adminFacilities();
-        $faqs = DataContoh::adminFaqs();
+        $postTotal = Post::count();
+        $postTerbit = Post::where('status', 'published')->count();
+
+        $programTotal = StudyProgram::count();
+        $programTerbit = StudyProgram::where('status', 'published')->count();
+
+        $fasilitasTotal = Facility::count();
+        $fasilitasAktif = Facility::where('is_active', true)->count();
+
+        $faqTotal = Faq::count();
+        $faqTerbit = Faq::where('status', 'published')->count();
 
         return view('admin.dashboard', [
             'ringkasan' => [
                 'berita' => [
-                    'total' => count($posts),
-                    'terbit' => count(array_filter($posts, fn (array $post) => $post['status'] === 'published')),
-                    'draf' => count(array_filter($posts, fn (array $post) => $post['status'] === 'draft')),
+                    'total' => $postTotal,
+                    'terbit' => $postTerbit,
+                    'draf' => $postTotal - $postTerbit,
                 ],
                 'program' => [
-                    'total' => count($programs),
-                    'terbit' => count(array_filter($programs, fn (array $program) => $program['status'] === 'published')),
-                    'draf' => count(array_filter($programs, fn (array $program) => $program['status'] === 'draft')),
+                    'total' => $programTotal,
+                    'terbit' => $programTerbit,
+                    'draf' => $programTotal - $programTerbit,
                 ],
                 'fasilitas' => [
-                    'total' => count($facilities),
-                    'aktif' => count(array_filter($facilities, fn (array $facility) => $facility['is_active'] === true)),
-                    'nonaktif' => count(array_filter($facilities, fn (array $facility) => $facility['is_active'] === false)),
+                    'total' => $fasilitasTotal,
+                    'aktif' => $fasilitasAktif,
+                    'nonaktif' => $fasilitasTotal - $fasilitasAktif,
                 ],
                 'faq' => [
-                    'total' => count($faqs),
-                    'terbit' => count(array_filter($faqs, fn (array $faq) => $faq['status'] === 'published')),
-                    'draf' => count(array_filter($faqs, fn (array $faq) => $faq['status'] === 'draft')),
+                    'total' => $faqTotal,
+                    'terbit' => $faqTerbit,
+                    'draf' => $faqTotal - $faqTerbit,
                 ],
             ],
         ]);

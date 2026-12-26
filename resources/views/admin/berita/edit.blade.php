@@ -16,10 +16,10 @@
 
     <form
         class="rounded-card bg-surface-card border border-outline-subtle card-shadow p-6 sm:p-8 space-y-6"
+        action="{{ route('admin.berita.update', $post['id']) }}"
         method="POST"
+        enctype="multipart/form-data"
         novalidate
-        x-data="{}"
-        x-on:submit.prevent
     >
         @csrf
         @method('PUT')
@@ -62,7 +62,7 @@
         <x-admin.image-upload
             label="Gambar Sampul (opsional)"
             name="cover_image"
-            :currentImage="$post['cover_image']"
+            :currentImage="$post->cover_image_url"
             :currentAlt="'Sampul berita '.$post['title']"
             help="JPG, PNG, atau WebP. Maksimal 2 MB."
         />

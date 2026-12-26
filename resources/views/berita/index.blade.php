@@ -25,7 +25,7 @@
                             @if ($post['cover_image'])
                                 <div class="aspect-video w-full overflow-hidden bg-primary-container">
                                     <img
-                                        src="{{ $post['cover_image'] }}"
+                                        src="{{ $post->cover_image_url }}"
                                         alt="{{ $post['title'] }}"
                                         class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter"
                                     />

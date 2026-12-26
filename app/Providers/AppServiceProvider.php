@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Support\DataContoh;
+use App\Models\SiteLink;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,7 +22,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('components.footer', function ($view) {
-            $view->with('siteLinks', DataContoh::siteLinks());
+            $view->with('siteLinks', SiteLink::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get());
         });
     }
 }

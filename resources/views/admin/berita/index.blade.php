@@ -3,7 +3,7 @@
 @section('title', 'Berita — Panel Admin UJJ')
 
 @section('content')
-    <div x-data="{ modalOpen: false }" class="space-y-8">
+    <div x-data="{ modalOpen: false, deleteAction: '' }" class="space-y-8">
         <x-admin.page-header title="Berita" description="Kelola berita yang tampil di halaman publik.">
             <a
                 href="{{ route('admin.berita.create') }}"
@@ -39,7 +39,7 @@
                                         <div class="flex items-start gap-3">
                                             @if ($post['cover_image'])
                                                 <img
-                                                    src="{{ $post['cover_image'] }}"
+                                                    src="{{ $post->cover_image_url }}"
                                                     alt="Sampul {{ $post['title'] }}"
                                                     class="w-16 h-12 rounded-control object-cover border border-outline-subtle shrink-0"
                                                 />
@@ -74,7 +74,7 @@
                                             </a>
                                             <button
                                                 type="button"
-                                                x-on:click="modalOpen = true"
+                                                x-on:click="deleteAction = '{{ route('admin.berita.destroy', $post['id']) }}'; modalOpen = true"
                                                 class="inline-flex items-center min-h-[44px] px-3 rounded-control text-error hover:bg-error-container/50 focus-ring font-label text-label-md transition-colors duration-state-change"
                                             >
                                                 Hapus
